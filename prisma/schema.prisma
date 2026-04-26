@@ -1,0 +1,204 @@
+// ============================================================
+//  Salom City — Prisma Schema (to'liq)
+//
+//  Barcha xususiyatlar bir faylda:
+//    - User (NextAuth)
+//    - Lead (murojaatlar)
+//    - Project (xaritadagi loyihalar)
+//    - Apartment + ApartmentImage (koordinatalar + Cloudinary)
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // yoki "mysql", "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+//  USERS — Admin autentifikatsiyasi
+// ============================================================
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  /// bcrypt hash — hech qachon plain text saqlamang
+  passwordHash   String
+  role           UserRole  @default(ADMIN)
+  isActive       Boolean   @default(true)
+
+  lastLoginAt    DateTime?
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([email])
+}
+
+enum UserRole {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+// ============================================================
+//  LEADS — Murojaatlar
+// ============================================================
+
+model Lead {
+  id            String     @id @default(cuid())
+  name          String
+  phone         String
+  email         String?
+  message       String?
+  project       String?
+  apartmentCode String?
+  source        String?    @default("website")
+  utmSource     String?
+  utmMedium     String?
+  utmCampaign   String?
+  crmId         String?
+  crmProvider   String?
+  status        LeadStatus @default(NEW)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  apartmentId   String?
+  apartment     Apartment? @relation(fields: [apartmentId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([apartmentId])
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+// ============================================================
+//  PROJECTS — Xaritadagi loyihalar
+// ============================================================
+
+model Project {
+  id                String        @id @default(cuid())
+  slug              String        @unique
+  title             String
+  phase             String
+  status            ProjectStatus @default(ACTIVE)
+
+  description       String?       @db.Text
+  heroImage         String?
+  heroImagePublicId String?
+
+  // Map
+  latitude          Float
+  longitude         Float
+  locationName      String?
+  boundary          Json?
+
+  startYear         Int
+  completionYear    Int?
+  apartmentsCount   Int?
+  priceFrom         Int?
+
+  features          String[]
+
+  isPublished       Boolean       @default(true)
+  sortOrder         Int           @default(0)
+
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([isPublished, sortOrder])
+  @@index([status])
+}
+
+enum ProjectStatus {
+  ACTIVE
+  COMING_SOON
+  COMPLETED
+}
+
+// ============================================================
+//  APARTMENTS — Xonadonlar
+// ============================================================
+
+model Apartment {
+  id                    String          @id @default(cuid())
+
+  // Marketing
+  code                  String          @unique
+  name                  String
+  project               String
+  building              String?
+  floor                 Int?
+  rooms                 Int
+
+  // Maydon va narx
+  area                  Float
+  price                 Int?
+  pricePerSqm           Int?
+
+  status                ApartmentStatus @default(AVAILABLE)
+  description           String?         @db.Text
+
+  // Media
+  floorPlanUrl          String
+  floorPlanAlt          String?
+  floorPlanPublicId     String?
+  model3dUrl            String?
+  model3dPoster         String?
+  model3dPosterPublicId String?
+
+  // Map koordinatalari
+  latitude              Float?
+  longitude             Float?
+  mapBlock              String?
+
+  roomsDetail           Json?
+  features              String[]
+
+  images                ApartmentImage[]
+  leads                 Lead[]
+
+  isPublished           Boolean         @default(true)
+  sortOrder             Int             @default(0)
+
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  @@index([project])
+  @@index([status])
+  @@index([isPublished, sortOrder])
+}
+
+enum ApartmentStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+}
+
+model ApartmentImage {
+  id          String    @id @default(cuid())
+  apartmentId String
+  apartment   Apartment @relation(fields: [apartmentId], references: [id], onDelete: Cascade)
+
+  src         String
+  thumb       String?
+  alt         String
+  publicId    String?
+  sortOrder   Int       @default(0)
+
+  createdAt   DateTime  @default(now())
+
+  @@index([apartmentId, sortOrder])
+}

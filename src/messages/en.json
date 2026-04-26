@@ -1,0 +1,267 @@
+{
+  "nav": {
+    "about": "About Us",
+    "projects": "Projects",
+    "map": "Map",
+    "flats": "Apartments",
+    "cta": "View Apartments"
+  },
+  "hero": {
+    "eyebrow": "Salom City Development",
+    "headline": "The comfort",
+    "headline_accent": "you deserve",
+    "subtitle": "Premium apartments, modern infrastructure and green spaces — the life you’ve dreamed of is taking shape in the Fergana Valley.",
+    "cta_primary": "View Apartments",
+    "cta_secondary": "Our Projects",
+    "scroll_hint": "Scroll down",
+    "stat_area": "m² built",
+    "stat_projects": "projects",
+    "stat_satisfaction": "satisfied clients"
+  },
+  "about": {
+    "eyebrow": "About Us",
+    "headline": "Quality, trust and",
+    "headline_accent": "innovation",
+    "subtitle": "Our priorities — attention to every square meter, solutions tailored to the client and experience proven over many years.",
+    "features": {
+      "location": "Central location with easy transport access",
+      "green": "Green areas and recreation zones",
+      "energy": "Energy-efficient materials and technologies",
+      "security": "24/7 security systems"
+    },
+    "stats": {
+      "area": "m² built",
+      "projects": "projects",
+      "satisfaction": "satisfied clients",
+      "since": "since"
+    }
+  },
+  "projects": {
+    "eyebrow": "Our Projects",
+    "headline": "Complexes",
+    "headline_accent": "reshaping",
+    "headline_end": "the city",
+    "subtitle": "Four conceptual projects — each with its own philosophy and architecture.",
+    "see_all": "View all projects",
+    "detail_cta": "Learn more",
+    "status": {
+      "active": "Under construction",
+      "coming_soon": "Coming soon",
+      "completed": "Completed"
+    },
+    "phase": {
+      "1": "Phase I",
+      "2": "Phase II",
+      "3": "Phase III",
+      "4": "Phase IV"
+    }
+  },
+  "map": {
+    "eyebrow": "Location",
+    "headline": "Our projects",
+    "headline_accent": "on the map",
+    "subtitle": "Each project is in the most convenient location in its area. Click a marker for detailed information.",
+    "fullscreen": "Full screen",
+    "loading": "Loading map…",
+    "legend": {
+      "title": "Project status",
+      "active": "Under construction",
+      "coming_soon": "Coming soon",
+      "completed": "Completed"
+    },
+    "popup": {
+      "apartments": "apartments",
+      "price_from": "Starting from",
+      "view_project": "View project"
+    }
+  },
+  "flats": {
+    "eyebrow": "Apartments",
+    "headline": "1, 2, 3 and 4-bedroom options",
+    "subtitle": "Convenient payment terms and installment plans up to 60 months.",
+    "rooms": "-bedroom",
+    "area_unit": "m²",
+    "floor": "floor",
+    "price_on_request": "Price on request",
+    "detail_cta": "Details",
+    "empty_title": "Apartments coming soon",
+    "empty_subtitle": "Contact us now — we’ll offer the right option for you.",
+    "call_cta": "Call us",
+    "loading": "Loading…"
+  },
+  "apartment_modal": {
+    "tabs": {
+      "gallery": "Gallery",
+      "plan2d": "Floor Plan",
+      "view3d": "3D View",
+      "info": "Details"
+    },
+    "close": "Close",
+    "floor": "floor",
+    "area": "Area",
+    "rooms_label": "Rooms",
+    "floor_label": "Floor",
+    "building_label": "Building",
+    "status_label": "Status",
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold"
+    },
+    "price_label": "Price",
+    "price_per_sqm": "/ m²",
+    "price_on_request": "Price on request",
+    "cta_available": "Interested — get in touch",
+    "cta_reserved": "Reserved — join waitlist",
+    "cta_sold": "Sold",
+    "description": "Description",
+    "rooms_detail": "Room breakdown",
+    "features": "Features",
+    "plan_hint": "· Use scroll or buttons to zoom · Pinch on mobile",
+    "plan_reset": "Reset",
+    "viewer3d_hints": {
+      "rotate": "Rotate with mouse",
+      "zoom": "Scroll to zoom",
+      "ar": "Mobile: View in AR"
+    },
+    "viewer3d_loading": "Preparing 3D view…",
+    "viewer3d_error": "3D model failed to load"
+  },
+  "lead_form": {
+    "title": "Contact a consultant",
+    "name_label": "Your name",
+    "name_placeholder": "John Smith",
+    "phone_label": "Phone",
+    "phone_placeholder": "+998 XX XXX XX XX",
+    "message_label": "Message (optional)",
+    "message_placeholder": "Additional questions or wishes…",
+    "submit": "Send inquiry",
+    "submitting": "Sending…",
+    "consent": "By submitting, you consent to the processing of your personal data.",
+    "success_title": "Thank you",
+    "success_message": "Your inquiry has been received. Our manager will contact you within 24 hours.",
+    "success_close": "Close",
+    "error_name": "Please enter your name",
+    "error_phone": "Please enter a complete phone number",
+    "error_generic": "Failed to send"
+  },
+  "filter": {
+    "title": "Filters",
+    "clear": "Clear",
+    "results_count": "{count} apartments found",
+    "rooms_section": "Number of rooms",
+    "price_section": "Price (USD)",
+    "area_section": "Area (m²)",
+    "floor_section": "Floor",
+    "project_section": "Project",
+    "status_section": "Status",
+    "sort_section": "Sort by",
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold"
+    },
+    "sort": {
+      "price_asc": "Price: lowest first",
+      "price_desc": "Price: highest first",
+      "area_asc": "Area: smallest first",
+      "area_desc": "Area: largest first",
+      "newest": "Newest"
+    },
+    "apply": "Show results",
+    "open_filter": "Filter",
+    "all_floors": "All floors",
+    "floor_suffix": "floor",
+    "empty_title": "Not found",
+    "empty_filter": "No apartments match your filters. Try broadening your search.",
+    "empty_generic": "Apartments coming soon.",
+    "clear_filter": "Clear filters"
+  },
+  "compare": {
+    "title": "Compare",
+    "count_label": "Compare",
+    "add_more": "Add more",
+    "clear": "Clear",
+    "open": "Compare",
+    "modal_title": "Compare apartments",
+    "modal_subtitle": "{count} apartments · Best values highlighted in green",
+    "price": "Price",
+    "price_per_sqm": "Price per m²",
+    "area": "Area",
+    "rooms": "Rooms",
+    "floor": "Floor",
+    "building": "Building",
+    "status": "Status",
+    "rooms_detail": "Room breakdown",
+    "features": "Features",
+    "price_on_request": "On request",
+    "na": "—",
+    "status_available": "Available",
+    "status_reserved": "Reserved",
+    "status_sold": "Sold"
+  },
+  "footer": {
+    "description": "The comfort you deserve. Premium apartments and modern infrastructure. The life you dream of — right here.",
+    "sections_title": "Navigation",
+    "contact_title": "Contact",
+    "rights": "© {year} Salom City Development — All rights reserved",
+    "back_to_top": "Back to top"
+  },
+  "project_detail": {
+    "back": "All projects",
+    "location": "Location",
+    "started": "Started",
+    "apartments": "Apartments",
+    "floors": "Floors",
+    "area": "Area",
+    "features_title": "Key",
+    "features_accent": "project features",
+    "cta_title": "Interested?",
+    "cta_accent": "Get in touch.",
+    "cta_subtitle": "Our manager will find the best option for you and answer all your questions.",
+    "cta_flats": "View apartments",
+    "cta_call": "+998 91 505 77 74"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "subtitle": "The page you are looking for does not exist or has been moved.",
+    "back": "Back to home"
+  },
+  "admin": {
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Enter your credentials to continue.",
+      "email_label": "Email",
+      "password_label": "Password",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "submit": "Sign in",
+      "submitting": "Checking...",
+      "forgot": "If you’ve forgotten your credentials, contact your system administrator.",
+      "back_to_site": "← Back to site"
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "An error occurred",
+    "retry": "Try again",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "back": "Back",
+    "next": "Next",
+    "prev": "Previous",
+    "more": "More",
+    "less": "Less",
+    "see_all": "View all"
+  }
+}

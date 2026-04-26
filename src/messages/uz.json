@@ -1,0 +1,267 @@
+{
+  "nav": {
+    "about": "Biz haqimizda",
+    "projects": "Loyihalarimiz",
+    "map": "Xarita",
+    "flats": "Xonadonlar",
+    "cta": "Xonadonlarni ko‘rish"
+  },
+  "hero": {
+    "eyebrow": "Salom City Development",
+    "headline": "Siz istagan",
+    "headline_accent": "qulaylik",
+    "subtitle": "Premium xonadonlar, qulay infratuzilma va yashil hududlar — siz orzu qilgan hayot Qo’qon shahrida shakllanmoqda.",
+    "cta_primary": "Xonadonlarni ko‘rish",
+    "cta_secondary": "Loyihalarimiz",
+    "scroll_hint": "Pastga o‘ting",
+    "stat_area": "m² qurilgan",
+    "stat_projects": "loyihalar",
+    "stat_satisfaction": "mijozlar mamnun"
+  },
+  "about": {
+    "eyebrow": "Biz haqimizda",
+    "headline": "Sifat, ishonch va",
+    "headline_accent": "innovatsiya",
+    "subtitle": "Bizning ustuvor qadriyatlarimiz — har bir kvadrat metrga alohida e’tibor, mijoz istagiga mos yechim va uzoq yillar davomida sinovdan o‘tgan tajriba.",
+    "features": {
+      "location": "Markaziy lokatsiya va transportga yaqinlik",
+      "green": "Yashil hududlar va dam olish maydonlari",
+      "energy": "Energiyani tejovchi materiallar va texnologiyalar",
+      "security": "24/7 qo‘riqlash va xavfsizlik tizimlari"
+    },
+    "stats": {
+      "area": "m² qurilgan",
+      "projects": "loyihalar",
+      "satisfaction": "mijozlar mamnunligi",
+      "since": "dan buyon"
+    }
+  },
+  "projects": {
+    "eyebrow": "Loyihalarimiz",
+    "headline": "Shahar landshaftini",
+    "headline_accent": "o‘zgartirayotgan",
+    "headline_end": "majmualar",
+    "subtitle": "To’rtta konseptual loyiha — har biri o‘ziga xos falsafa va arxitektura bilan.",
+    "see_all": "Barcha loyihalarni ko‘rish",
+    "detail_cta": "Batafsil ko‘rish",
+    "status": {
+      "active": "Qurilmoqda",
+      "coming_soon": "Tez orada",
+      "completed": "Tayyor"
+    },
+    "phase": {
+      "1": "I bosqich",
+      "2": "II bosqich",
+      "3": "III bosqich",
+      "4": "IV bosqich"
+    }
+  },
+  "map": {
+    "eyebrow": "Joylashuv",
+    "headline": "Loyihalarimiz",
+    "headline_accent": "xaritada",
+    "subtitle": "Har bir loyiha — o‘z hududidagi eng qulay lokatsiyalarda. Markerni bosing va batafsil ma’lumot oling.",
+    "fullscreen": "To‘liq ekranda ko‘rish",
+    "loading": "Xarita yuklanmoqda…",
+    "legend": {
+      "title": "Loyiha holati",
+      "active": "Qurilmoqda",
+      "coming_soon": "Tez orada",
+      "completed": "Tayyor"
+    },
+    "popup": {
+      "apartments": "xonadon",
+      "price_from": "Boshlang‘ich narx",
+      "view_project": "Loyihani ko‘rish"
+    }
+  },
+  "flats": {
+    "eyebrow": "Xonadonlar",
+    "headline": "2, 3 va 4 xonali variantlar",
+    "subtitle": "Mos to‘lov shartlari va 60 oygacha muddatli to‘lov imkoniyati bilan.",
+    "rooms": "xonali",
+    "area_unit": "m²",
+    "floor": "qavat",
+    "price_on_request": "So‘rov bo‘yicha",
+    "detail_cta": "Batafsil",
+    "empty_title": "Xonadonlar tez orada qo‘shiladi",
+    "empty_subtitle": "Hozircha biz bilan bog‘laning — sizga mos variantni taklif qilamiz.",
+    "call_cta": "Qo‘ng‘iroq qilish",
+    "loading": "Yuklanmoqda…"
+  },
+  "apartment_modal": {
+    "tabs": {
+      "gallery": "Galereya",
+      "plan2d": "2D reja",
+      "view3d": "3D ko‘rinish",
+      "info": "Ma’lumot"
+    },
+    "close": "Yopish",
+    "floor": "qavat",
+    "area": "Maydon",
+    "rooms_label": "Xonalar",
+    "floor_label": "Qavat",
+    "building_label": "Bino",
+    "status_label": "Holat",
+    "status": {
+      "available": "Sotuvda",
+      "reserved": "Band qilingan",
+      "sold": "Sotilgan"
+    },
+    "price_label": "Narx",
+    "price_per_sqm": "/ m²",
+    "price_on_request": "Narx so‘rov bo‘yicha",
+    "cta_available": "Qiziqtirdi — bog‘lanish",
+    "cta_reserved": "Band — ro‘yxatga turish",
+    "cta_sold": "Sotilgan",
+    "description": "Tavsif",
+    "rooms_detail": "Xonalar bo‘yicha",
+    "features": "Xususiyatlar",
+    "plan_hint": "· G‘ildirak yoki tugmalar bilan kattalashtiring · Ikki barmoq bilan zoom",
+    "plan_reset": "Tiklash",
+    "viewer3d_hints": {
+      "rotate": "Sichqoncha bilan aylantiring",
+      "zoom": "G‘ildirak bilan yaqinlashtiring",
+      "ar": "Mobil: AR rejimida ko‘ring"
+    },
+    "viewer3d_loading": "3D ko‘rinish tayyorlanmoqda…",
+    "viewer3d_error": "3D model yuklanmadi"
+  },
+  "lead_form": {
+    "title": "Maslahatchi bilan bog‘lanish",
+    "name_label": "Ismingiz",
+    "name_placeholder": "Aziz Karimov",
+    "phone_label": "Telefon",
+    "phone_placeholder": "+998 XX XXX XX XX",
+    "message_label": "Xabar (ixtiyoriy)",
+    "message_placeholder": "Qo‘shimcha savollar yoki istaklar…",
+    "submit": "So‘rov yuborish",
+    "submitting": "Yuborilmoqda…",
+    "consent": "Yuborish orqali siz shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz.",
+    "success_title": "Rahmat",
+    "success_message": "So‘rovingiz qabul qilindi. Menejerimiz 24 soat ichida siz bilan bog‘lanadi.",
+    "success_close": "Yopish",
+    "error_name": "Ismingizni kiriting",
+    "error_phone": "Telefon raqamini to‘liq kiriting",
+    "error_generic": "Yuborib bo‘lmadi"
+  },
+  "filter": {
+    "title": "Filterlar",
+    "clear": "Tozalash",
+    "results_count": "{count} ta xonadon topildi",
+    "rooms_section": "Xonalar soni",
+    "price_section": "Narx (USD)",
+    "area_section": "Maydon (m²)",
+    "floor_section": "Qavat",
+    "project_section": "Loyiha",
+    "status_section": "Holati",
+    "sort_section": "Saralash",
+    "status": {
+      "available": "Sotuvda",
+      "reserved": "Band qilingan",
+      "sold": "Sotilgan"
+    },
+    "sort": {
+      "price_asc": "Narx: arzonroq birinchi",
+      "price_desc": "Narx: qimmatroq birinchi",
+      "area_asc": "Maydon: kichikroq birinchi",
+      "area_desc": "Maydon: kattaroq birinchi",
+      "newest": "Yangiroq"
+    },
+    "apply": "ta natijani ko‘rish",
+    "open_filter": "Filter",
+    "all_floors": "Barcha qavatlar",
+    "floor_suffix": "qavat",
+    "empty_title": "Topilmadi",
+    "empty_filter": "Filterga mos xonadon topilmadi. Filterlarni kengaytirib ko‘ring.",
+    "empty_generic": "Xonadonlar tez orada qo‘shiladi.",
+    "clear_filter": "Filterni tozalash"
+  },
+  "compare": {
+    "title": "Taqqoslash",
+    "count_label": "Taqqoslash",
+    "add_more": "Yana qo‘shing",
+    "clear": "Tozalash",
+    "open": "Taqqoslash",
+    "modal_title": "Xonadonlarni taqqoslash",
+    "modal_subtitle": "{count} ta xonadon · Eng yaxshi qiymatlar yashil bilan belgilangan",
+    "price": "Narx",
+    "price_per_sqm": "m² narxi",
+    "area": "Maydon",
+    "rooms": "Xonalar",
+    "floor": "Qavat",
+    "building": "Bino",
+    "status": "Holati",
+    "rooms_detail": "Xonalar tafsiloti",
+    "features": "Xususiyatlar",
+    "price_on_request": "So‘rov bo‘yicha",
+    "na": "—",
+    "status_available": "Sotuvda",
+    "status_reserved": "Band",
+    "status_sold": "Sotilgan"
+  },
+  "footer": {
+    "description": "Siz istagan qulaylik. Premium xonadonlar va qulay infratuzilma. Siz orzu qilgan hayot — bu yerda.",
+    "sections_title": "Bo‘limlar",
+    "contact_title": "Aloqa",
+    "rights": "© {year} Salom City Development — Barcha huquqlar himoyalangan",
+    "back_to_top": "Yuqoriga"
+  },
+  "project_detail": {
+    "back": "Barcha loyihalar",
+    "location": "Joylashuv",
+    "started": "Boshlanish",
+    "apartments": "Xonadonlar",
+    "floors": "Qavatlar",
+    "area": "Maydon",
+    "features_title": "Loyihaning",
+    "features_accent": "asosiy xususiyatlari",
+    "cta_title": "Qiziqdingizmi?",
+    "cta_accent": "Bog‘laning.",
+    "cta_subtitle": "Menejerimiz sizga mos xonadonni taklif qiladi va barcha savollaringizga javob beradi.",
+    "cta_flats": "Xonadonlarni ko‘rish",
+    "cta_call": "+998 91 505 77 74"
+  },
+  "not_found": {
+    "title": "Sahifa topilmadi",
+    "subtitle": "Siz qidirayotgan sahifa mavjud emas yoki ko‘chirilgan.",
+    "back": "Bosh sahifaga qaytish"
+  },
+  "admin": {
+    "login": {
+      "title": "Xush kelibsiz",
+      "subtitle": "Davom etish uchun hisob ma’lumotlaringizni kiriting.",
+      "email_label": "Email",
+      "password_label": "Parol",
+      "show_password": "Parolni ko‘rsatish",
+      "hide_password": "Parolni yashirish",
+      "submit": "Kirish",
+      "submitting": "Tekshirilmoqda...",
+      "forgot": "Kirish ma’lumotlarini unutgan bo‘lsangiz, tizim administratori bilan bog‘laning.",
+      "back_to_site": "← Saytga qaytish"
+    }
+  },
+  "common": {
+    "loading": "Yuklanmoqda…",
+    "error": "Xatolik yuz berdi",
+    "retry": "Qayta urinish",
+    "close": "Yopish",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O‘chirish",
+    "edit": "Tahrirlash",
+    "add": "Qo‘shish",
+    "confirm": "Tasdiqlash",
+    "yes": "Ha",
+    "no": "Yo‘q",
+    "search": "Qidirish",
+    "filter": "Filter",
+    "sort": "Saralash",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "prev": "Oldingi",
+    "more": "Ko‘proq",
+    "less": "Kamroq",
+    "see_all": "Hammasini ko‘rish"
+  }
+}

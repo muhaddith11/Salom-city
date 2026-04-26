@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ===== Design tokens (Tailwind v4 @theme) ===== */
+@theme {
+  /* Brand ranglar — Salom City yashil */
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46; /* asosiy */
+  --color-brand-900: #064e3b;
+  --color-brand-950: #022c22;
+
+  /* Neytral warm paletre (off-white va chuqur yashil-qora) */
+  --color-ink-50: #fdfcf9;  /* asosiy fon */
+  --color-ink-100: #f7f5ef; /* karta fon */
+  --color-ink-200: #ecebe4;
+  --color-ink-300: #d8d7ce;
+  --color-ink-400: #b4b3a9;
+  --color-ink-500: #8a968f;
+  --color-ink-600: #5c6b65;
+  --color-ink-700: #3d4944;
+  --color-ink-800: #1f2a25;
+  --color-ink-900: #0c1814; /* asosiy matn / qora */
+
+  /* Fontlar */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Radiuslar */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* Soyalar */
+  --shadow-premium: 0 40px 80px -20px rgb(6 95 70 / 0.35),
+                    0 20px 40px -10px rgb(0 0 0 / 0.25);
+}
+
+/* ===== Base ===== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--color-ink-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-body);
+  }
+  ::selection {
+    background: var(--color-brand-800);
+    color: var(--color-ink-50);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-800);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ===== Utilities ===== */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* ===== Decorative animations ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-delay-100 { animation-delay: 0.1s; }
+.anim-delay-200 { animation-delay: 0.2s; }
+.anim-delay-300 { animation-delay: 0.3s; }
+.anim-delay-400 { animation-delay: 0.4s; }
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-fade-up { animation: none; }
+}
+
+/* Counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-count {
+  animation: countUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Slide fade */
+@keyframes slideFadeIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.anim-slide-in {
+  animation: slideFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
