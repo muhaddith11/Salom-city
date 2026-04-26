@@ -121,3 +121,87 @@ html {
 .anim-slide-in {
   animation: slideFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* ===== Marble / warm texture backgrounds ===== */
+/* 1-chi screenshot (mbc.uz) dagi marmar effektiga o'xshash */
+
+/* Asosiy — oq seksiyalar uchun iliq gradient + noise */
+.bg-marble {
+  background-color: #faf8f3;
+  background-image:
+    radial-gradient(ellipse at 15% 30%, rgba(201,168,76,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 70%, rgba(6,95,70,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 10%, rgba(255,255,255,0.8) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic' mode='multiply'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* Iliqroq, kremli fon */
+.bg-warm {
+  background-color: #f7f4ed;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(6,95,70,0.04) 0%, transparent 50%);
+}
+
+/* Chuqur yashil seksiyalar uchun pattern */
+.bg-dark-pattern {
+  background-color: #0d2218;
+  background-image:
+    radial-gradient(ellipse at 30% 40%, rgba(16,185,129,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(6,95,70,0.12) 0%, transparent 55%);
+}
+
+/* ===== Project title reveal animation ===== */
+@keyframes titleReveal {
+  0%   { clip-path: inset(0 100% 0 0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { clip-path: inset(0 0% 0 0); opacity: 1; }
+}
+@keyframes titleSlideUp {
+  from { opacity: 0; transform: translateY(40px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+@keyframes titleLetterFade {
+  from { opacity: 0; transform: translateY(20px) skewY(2deg); }
+  to   { opacity: 1; transform: translateY(0) skewY(0deg); }
+}
+@keyframes titleScaleIn {
+  from { opacity: 0; transform: scale(1.08) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.title-reveal {
+  animation: titleSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+.title-reveal-2 {
+  animation: titleSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+.title-phase {
+  animation: titleSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+/* ===== Project page per-theme vars ===== */
+.project-theme-emerald {
+  --pt-accent: #10b981;
+  --pt-accent-dark: #065f46;
+  --pt-gradient: linear-gradient(to top, #071510 0%, rgba(7,21,16,0.75) 50%, rgba(6,95,70,0.2) 100%);
+  --pt-stats-bg: #071510;
+  --pt-features-bg: #ecfdf5;
+  --pt-features-accent: #065f46;
+}
+.project-theme-navy {
+  --pt-accent: #60a5fa;
+  --pt-accent-dark: #1e3a5f;
+  --pt-gradient: linear-gradient(to top, #050d1a 0%, rgba(5,13,26,0.8) 50%, rgba(30,58,95,0.25) 100%);
+  --pt-stats-bg: #060e1c;
+  --pt-features-bg: #eff6ff;
+  --pt-features-accent: #1d4ed8;
+}
+.project-theme-amber {
+  --pt-accent: #f59e0b;
+  --pt-accent-dark: #78350f;
+  --pt-gradient: linear-gradient(to top, #1a0f02 0%, rgba(26,15,2,0.8) 50%, rgba(120,53,15,0.2) 100%);
+  --pt-stats-bg: #160c02;
+  --pt-features-bg: #fffbeb;
+  --pt-features-accent: #b45309;
+}

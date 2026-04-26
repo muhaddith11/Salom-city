@@ -6,24 +6,21 @@ import { getTranslations } from 'next-intl/server';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/sections/Footer';
 import { BackToTop } from '@/components/ui/BackToTop';
-
-/**
- * Loyiha tafsilotlari sahifasi.
- * Hozirgacha statik ma'lumotlar ro'yxatidan oladi.
- * Kelajakda DB'ga ko'chirilishi mumkin (Project model).
- */
+import { ProjectHeroTitle } from '@/components/projects/ProjectHeroTitle';
 
 interface Project {
   slug: string;
   title: string;
   phase: string;
   status: 'active' | 'coming-soon' | 'completed';
+  theme: 'emerald' | 'navy' | 'amber';
   heroImage: string;
   gallery: string[];
   description: string[];
   location: string;
   startYear: number;
   completionYear?: number;
+  delivery?: string;
   features: string[];
   stats: Array<{ label: string; value: string }>;
 }
@@ -31,114 +28,143 @@ interface Project {
 const projectsData: Record<string, Project> = {
   'salom-city-quqon-sadosi': {
     slug: 'salom-city-quqon-sadosi',
-    title: 'Salom City \u2014 Qo\u2018qon sadosi',
-    phase: 'I bosqich',
-    status: 'completed',
+    title: "Salom City — Qo'qon sadosi",
+    phase: 'I Bosqich',
+    status: 'active',
+    theme: 'emerald',
     heroImage: '/assets/project-1.jpg',
     gallery: ['/assets/project-1.jpg'],
     description: [
-      'Loyihaning birinchi bosqichi \u2014 savdo rastalari bilan uyg\u2018un premium turar-joy majmuasi.',
-      'Mijozlarga qulay va zamonaviy xonadonlar, shuningdek, binoning birinchi qavatlarida savdo nuqtalari taklif etiladi.',
+      "Loyihaning birinchi bosqichi — savdo rastalari bilan uyg'un premium turar-joy majmuasi.",
+      "Mijozlarga qulay va zamonaviy xonadonlar, shuningdek, binoning birinchi qavatlarida savdo nuqtalari taklif etiladi.",
     ],
-    location: 'Qo\u2018qon shahri',
-    startYear: 2018,
-    completionYear: 2021,
-    features: [
-      'Markaziy lokatsiya',
-      'Yer osti avtoturargoh',
-      'Savdo rastalari',
-      'Yashil hovli',
-    ],
+    location: "Qo'qon shahri",
+    startYear: 2022,
+    delivery: '2026',
+    features: ['Markaziy lokatsiya', 'Yer osti avtoturargoh', 'Savdo rastalari', 'Yashil hovli'],
     stats: [
       { label: 'Xonadonlar', value: '120+' },
       { label: 'Qavatlar', value: '9' },
-      { label: 'Maydon', value: '45k m\u00b2' },
+      { label: 'Maydon', value: '45k m²' },
     ],
   },
   'salom-city-mavarounnahr': {
     slug: 'salom-city-mavarounnahr',
-    title: 'Salom City \u2014 Mavarounnahr',
-    phase: 'II bosqich',
+    title: 'Salom City — Mavarounnahr',
+    phase: 'II Bosqich',
     status: 'active',
+    theme: 'navy',
     heroImage: '/assets/project-2.jpg',
     gallery: ['/assets/project-2.jpg'],
     description: [
-      'Ikkinchi bosqich \u2014 yopiq hovli va bolalar maydonchalari bilan jihozlangan oilaviy majmua.',
-      'Har bir xonadon yorug\u2018lik va shamollatishning eng yaxshi standartlari asosida loyihalashtirilgan.',
+      "Ikkinchi bosqich — yopiq hovli va bolalar maydonchalari bilan jihozlangan oilaviy majmua.",
+      "Har bir xonadon yorug'lik va shamollatishning eng yaxshi standartlari asosida loyihalashtirilgan.",
     ],
-    location: 'Qo\u2018qon shahri',
-    startYear: 2021,
-    features: [
-      'Yopiq hovli',
-      'Bolalar maydonchalari',
-      '24/7 qo\u2018riqlash',
-      'Sport maydonchasi',
-      'Yer osti avtoturargoh',
-    ],
+    location: "Qo'qon shahri",
+    startYear: 2023,
+    delivery: '2026',
+    features: ['Yopiq hovli', 'Bolalar maydonchalari', "24/7 qo'riqlash", 'Sport maydonchasi', 'Yer osti avtoturargoh'],
     stats: [
       { label: 'Xonadonlar', value: '240+' },
       { label: 'Qavatlar', value: '12' },
-      { label: 'Maydon', value: '80k m\u00b2' },
+      { label: 'Maydon', value: '80k m²' },
     ],
   },
   'salom-city-yaypan': {
     slug: 'salom-city-yaypan',
-    title: 'Salom City \u2014 Yaypan',
-    phase: 'III bosqich',
+    title: 'Salom City — Yaypan',
+    phase: 'III Bosqich',
     status: 'coming-soon',
+    theme: 'amber',
     heroImage: '/assets/project-3.jpg',
     gallery: ['/assets/project-3.jpg'],
     description: [
-      'Uchinchi bosqich \u2014 ko\u2018ngilochar va tijorat markazi bilan uyg\u2018unlashgan majmua.',
-      'Loyiha 2026-yilda boshlanishi rejalashtirilgan.',
+      "Uchinchi bosqich — ko'ngilochar va tijorat markazi bilan uyg'unlashgan zamonaviy majmua.",
+      "Yaypan shahrida yangi hayot standarti. Loyiha yaqin orada boshlanishi rejalashtirilgan.",
     ],
-    location: 'Yaypan tumani',
+    location: 'Yaypan shahri',
     startYear: 2026,
-    features: [
-      'Tijorat markazi',
-      'Ko\u2018ngilochar zona',
-      'Yashil park',
-      'Coworking maydonlari',
-    ],
+    delivery: 'Noaniq',
+    features: ['Tijorat markazi', "Ko'ngilochar zona", 'Yashil park', 'Coworking maydonlari'],
     stats: [
       { label: 'Xonadonlar', value: '300+' },
       { label: 'Qavatlar', value: '16' },
-      { label: 'Maydon', value: '100k m\u00b2' },
+      { label: 'Maydon', value: '100k m²' },
     ],
   },
   mavarounnahr: {
     slug: 'mavarounnahr',
-    title: 'Salom City \u2014 Mavarounnahr 2.0',
-    phase: 'IV bosqich',
+    title: 'Salom City — Mavarounnahr 2.0',
+    phase: 'IV Bosqich',
     status: 'active',
+    theme: 'navy',
     heroImage: '/assets/mavarounnahr2.jpg',
     gallery: ['/assets/mavarounnahr2.jpg'],
     description: [
-      'Mavarounnahr loyihasining rivojlantirilgan versiyasi \u2014 eng zamonaviy texnologiyalar va aqlli uy tizimlari bilan.',
-      'Har bir xonadon panoramali derazalar, issiq pol tizimi va markazlashgan konditsioner bilan jihozlangan.',
+      "Mavarounnahr loyihasining rivojlantirilgan versiyasi — eng zamonaviy texnologiyalar va aqlli uy tizimlari bilan.",
+      "Har bir xonadon panoramali derazalar, issiq pol tizimi va markazlashgan konditsioner bilan jihozlangan.",
     ],
-    location: 'Qo\u2018qon shahri',
+    location: "Qo'qon shahri",
     startYear: 2024,
-    features: [
-      'Aqlli uy tizimi',
-      'Panoramali derazalar',
-      'Issiq pol',
-      'Markazlashgan konditsioner',
-      'Akustik izolyatsiya',
-      'Yer osti avtoturargoh',
-    ],
+    features: ['Aqlli uy tizimi', 'Panoramali derazalar', 'Issiq pol', 'Markazlashgan konditsioner', 'Akustik izolyatsiya', 'Yer osti avtoturargoh'],
     stats: [
       { label: 'Xonadonlar', value: '180+' },
       { label: 'Qavatlar', value: '14' },
-      { label: 'Maydon', value: '65k m\u00b2' },
+      { label: 'Maydon', value: '65k m²' },
     ],
   },
 };
 
-const statusLabels = {
-  active: { text: 'Qurilmoqda', bg: 'bg-[var(--color-brand-800)]', fg: 'text-[var(--color-ink-50)]' },
-  'coming-soon': { text: 'Tez orada', bg: 'bg-amber-100', fg: 'text-amber-900' },
-  completed: { text: 'Tayyor', bg: 'bg-[var(--color-brand-100)]', fg: 'text-[var(--color-brand-900)]' },
+const statusConfig = {
+  active: {
+    text: 'Qurilmoqda',
+    bg: 'rgba(6,95,70,0.85)',
+    fg: '#ffffff',
+  },
+  'coming-soon': {
+    text: 'Tez orada',
+    bg: 'rgba(180,83,9,0.85)',
+    fg: '#ffffff',
+  },
+  completed: {
+    text: 'Tayyor',
+    bg: 'rgba(255,255,255,0.15)',
+    fg: '#ffffff',
+  },
+};
+
+/* Per-theme colors used server-side for static sections */
+const themeConfig = {
+  emerald: {
+    statsBg: '#071510',
+    statsAccent: '#10b981',
+    featBg: 'bg-marble',
+    featAccent: '#065f46',
+    featAccentLight: '#ecfdf5',
+    ctaBg: '#faf8f3',
+    gradient: 'linear-gradient(to top, #071510 0%, rgba(7,21,16,0.72) 45%, rgba(6,95,70,0.15) 100%)',
+    divider: '#10b981',
+  },
+  navy: {
+    statsBg: '#060e1c',
+    statsAccent: '#60a5fa',
+    featBg: 'bg-warm',
+    featAccent: '#1d4ed8',
+    featAccentLight: '#eff6ff',
+    ctaBg: '#f0f4ff',
+    gradient: 'linear-gradient(to top, #050d1a 0%, rgba(5,13,26,0.78) 45%, rgba(30,58,95,0.2) 100%)',
+    divider: '#60a5fa',
+  },
+  amber: {
+    statsBg: '#160c02',
+    statsAccent: '#f59e0b',
+    featBg: 'bg-warm',
+    featAccent: '#b45309',
+    featAccentLight: '#fffbeb',
+    ctaBg: '#fffbf0',
+    gradient: 'linear-gradient(to top, #1a0f02 0%, rgba(26,15,2,0.8) 45%, rgba(120,53,15,0.2) 100%)',
+    divider: '#f59e0b',
+  },
 };
 
 export function generateStaticParams() {
@@ -153,7 +179,6 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projectsData[slug];
   if (!project) return { title: 'Loyiha topilmadi' };
-
   return {
     title: project.title,
     description: project.description[0],
@@ -175,14 +200,20 @@ export default async function ProjectPage({
   const project = projectsData[slug];
   if (!project) notFound();
 
-  const status = statusLabels[project.status];
+  const status = statusConfig[project.status];
+  const tc = themeConfig[project.theme];
 
   return (
     <>
       <Navbar />
       <main id="top">
-        {/* Hero */}
-        <header className="relative min-h-[70vh] flex items-end overflow-hidden">
+
+        {/* ── HERO ── */}
+        <header
+          className="relative overflow-hidden"
+          style={{ minHeight: '100svh', display: 'flex', alignItems: 'flex-end' }}
+        >
+          {/* Background image */}
           <div className="absolute inset-0 -z-10">
             <Image
               src={project.heroImage}
@@ -192,13 +223,46 @@ export default async function ProjectPage({
               sizes="100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink-900)] via-[var(--color-ink-900)]/60 to-[var(--color-ink-900)]/20" />
+            {/* Per-theme gradient overlay */}
+            <div style={{ position: 'absolute', inset: 0, background: tc.gradient }} />
+            {/* Extra top vignette */}
+            <div style={{
+              position: 'absolute', inset: 0,
+              background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 30%)',
+            }} />
           </div>
 
-          <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24 w-full">
+          {/* Floating phase label (top-right) */}
+          <div style={{
+            position: 'absolute', top: 100, right: 32,
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: 11, fontWeight: 700,
+            letterSpacing: '3px', textTransform: 'uppercase',
+            color: 'rgba(255,255,255,0.2)',
+            writingMode: 'vertical-rl',
+            display: 'none',
+          }}>
+            {project.phase}
+          </div>
+
+          {/* Content */}
+          <div style={{
+            position: 'relative',
+            maxWidth: 1280,
+            margin: '0 auto',
+            padding: 'clamp(80px, 12vh, 120px) clamp(20px, 4vw, 32px)',
+            width: '100%',
+          }}>
+            {/* Back link */}
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-2 text-[var(--color-ink-300)] hover:text-[var(--color-ink-50)] transition-colors text-sm mb-8"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 8,
+                color: 'rgba(255,255,255,0.5)',
+                fontSize: 13, textDecoration: 'none', marginBottom: 40,
+                transition: 'color 0.2s',
+              }}
+              className="hover:text-white"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M19 12H5M12 19l-7-7 7-7" strokeLinecap="round" strokeLinejoin="round" />
@@ -206,128 +270,173 @@ export default async function ProjectPage({
               {t('back')}
             </Link>
 
-            <div className="flex items-center gap-3 mb-5">
-              <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${status.bg} ${status.fg}`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                {status.text}
-              </span>
-              <span className="text-[var(--color-ink-300)] text-sm uppercase tracking-wider">
-                {project.phase}
-              </span>
-            </div>
+            {/* Animated title (client component) */}
+            <ProjectHeroTitle
+              title={project.title}
+              phase={project.phase}
+              statusText={status.text}
+              statusBg={status.bg}
+              statusFg={status.fg}
+              theme={project.theme}
+            />
+          </div>
 
-            <h1 className="font-display text-5xl lg:text-7xl text-[var(--color-ink-50)] tracking-[-0.02em] text-balance max-w-4xl">
-              {project.title}
-            </h1>
+          {/* Bottom scroll indicator */}
+          <div style={{
+            position: 'absolute', bottom: 32, left: '50%',
+            transform: 'translateX(-50%)',
+            display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
+          }}>
+            <div style={{
+              width: 1, height: 48,
+              background: `linear-gradient(to bottom, transparent, ${tc.divider}80, transparent)`,
+              animation: 'scrollPulse 2s ease infinite',
+            }} />
           </div>
         </header>
 
-        {/* Stats strip */}
-        <section className="bg-[var(--color-ink-900)] text-[var(--color-ink-50)]">
-          <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-              <div>
-                <div className="text-xs text-[var(--color-ink-400)] uppercase tracking-wider mb-2">
-                  {t('location')}
-                </div>
-                <div className="font-display text-2xl lg:text-3xl tracking-[-0.01em]">
-                  {project.location}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-[var(--color-ink-400)] uppercase tracking-wider mb-2">
-                  {t('started')}
-                </div>
-                <div className="font-display text-2xl lg:text-3xl tracking-[-0.01em]">
-                  {project.startYear}
-                </div>
-              </div>
+        {/* ── STATS STRIP ── */}
+        <section style={{ background: tc.statsBg, color: '#fff', position: 'relative', overflow: 'hidden' }}>
+          {/* Subtle glow */}
+          <div style={{
+            position: 'absolute', inset: 0,
+            background: `radial-gradient(ellipse at 20% 50%, ${tc.statsAccent}12 0%, transparent 60%)`,
+            pointerEvents: 'none',
+          }} />
+          <div style={{ maxWidth: 1280, margin: '0 auto', padding: '48px clamp(20px,4vw,32px)', position: 'relative' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px 24px' }}
+              className="lg:grid-cols-4">
+              <StatItem
+                label={t('location')}
+                value={project.location}
+                accent={tc.statsAccent}
+              />
+              <StatItem
+                label={project.delivery ? 'Topshirish' : t('started')}
+                value={project.delivery ?? String(project.startYear)}
+                accent={tc.statsAccent}
+              />
               {project.stats.slice(0, 2).map((s) => (
-                <div key={s.label}>
-                  <div className="text-xs text-[var(--color-ink-400)] uppercase tracking-wider mb-2">
-                    {s.label}
-                  </div>
-                  <div className="font-display text-2xl lg:text-3xl tracking-[-0.01em] tabular-nums">
-                    {s.value}
-                  </div>
-                </div>
+                <StatItem key={s.label} label={s.label} value={s.value} accent={tc.statsAccent} />
               ))}
             </div>
           </div>
         </section>
 
-        {/* Description */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-4xl mx-auto px-5 lg:px-8">
-            <div className="prose prose-lg max-w-none">
-              {project.description.map((p, i) => (
-                <p
-                  key={i}
-                  className="text-[var(--color-ink-700)] text-lg lg:text-xl leading-relaxed mb-6 text-pretty"
-                >
-                  {p}
-                </p>
-              ))}
-            </div>
+        {/* ── DESCRIPTION ── */}
+        <section className="bg-marble py-20 lg:py-28">
+          <div style={{ maxWidth: 820, margin: '0 auto', padding: '0 clamp(20px,4vw,32px)' }}>
+            {/* Decorative line */}
+            <div style={{ width: 48, height: 3, background: tc.divider, borderRadius: 2, marginBottom: 36 }} />
+            {project.description.map((p, i) => (
+              <p key={i} style={{
+                color: '#374151',
+                fontSize: 'clamp(16px, 2vw, 19px)',
+                lineHeight: 1.75,
+                marginBottom: 20,
+              }}>
+                {p}
+              </p>
+            ))}
           </div>
         </section>
 
-        {/* Features grid */}
-        <section className="bg-[var(--color-ink-100)] py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-5 lg:px-8">
-            <h2 className="font-display text-3xl lg:text-5xl text-[var(--color-ink-900)] tracking-[-0.02em] mb-12 text-balance">
-              {t('features_title')}{' '}
-              <em className="not-italic text-[var(--color-brand-800)]">
-                {t('features_accent')}
-              </em>
-            </h2>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {project.features.map((f) => (
-                <li
-                  key={f}
-                  className="flex items-center gap-4 p-5 bg-[var(--color-ink-50)] rounded-xl border border-[var(--color-brand-800)]/8"
-                >
-                  <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-[var(--color-brand-50)] text-[var(--color-brand-800)] inline-flex items-center justify-center">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        {/* ── FEATURES ── */}
+        <section className={`${tc.featBg} py-20 lg:py-28`}>
+          <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(20px,4vw,32px)' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 16, marginBottom: 48 }}>
+              <h2 style={{
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: 'clamp(28px, 4vw, 48px)',
+                color: '#0d2218',
+                letterSpacing: '-0.02em',
+                margin: 0, lineHeight: 1.1,
+              }}>
+                {t('features_title')}{' '}
+                <em style={{ fontStyle: 'normal', color: tc.featAccent }}>
+                  {t('features_accent')}
+                </em>
+              </h2>
+            </div>
+            <ul style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+              gap: 14, listStyle: 'none', padding: 0, margin: 0,
+            }}>
+              {project.features.map((f, i) => (
+                <li key={f} style={{
+                  display: 'flex', alignItems: 'center', gap: 14,
+                  padding: '18px 20px',
+                  background: '#fff',
+                  borderRadius: 12,
+                  border: '1px solid rgba(0,0,0,0.06)',
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
+                  opacity: 0,
+                  animation: `featureIn 0.5s ease ${i * 0.07}s forwards`,
+                }}>
+                  <span style={{
+                    flexShrink: 0, width: 36, height: 36, borderRadius: 8,
+                    background: tc.featAccentLight,
+                    color: tc.featAccent,
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  }}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
-                  <span className="text-[var(--color-ink-800)] font-medium">
-                    {f}
-                  </span>
+                  <span style={{ color: '#1f2937', fontWeight: 500, fontSize: 14 }}>{f}</span>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-4xl mx-auto px-5 lg:px-8 text-center">
-            <h2 className="font-display text-4xl lg:text-6xl text-[var(--color-ink-900)] tracking-[-0.02em] text-balance">
+        {/* ── CTA ── */}
+        <section style={{ background: tc.ctaBg, padding: 'clamp(64px, 10vw, 112px) 0' }}>
+          <div style={{ maxWidth: 740, margin: '0 auto', padding: '0 clamp(20px,4vw,32px)', textAlign: 'center' }}>
+            <h2 style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 'clamp(32px, 5vw, 56px)',
+              color: '#0d2218',
+              letterSpacing: '-0.02em',
+              margin: '0 0 20px',
+              lineHeight: 1.1,
+            }}>
               {t('cta_title')}{' '}
-              <em className="not-italic text-[var(--color-brand-800)]">
+              <em style={{ fontStyle: 'normal', color: tc.featAccent }}>
                 {t('cta_accent')}
               </em>
             </h2>
-            <p className="mt-6 text-[var(--color-ink-600)] text-lg max-w-xl mx-auto">
+            <p style={{ color: '#6b7280', fontSize: 17, maxWidth: 480, margin: '0 auto 40px', lineHeight: 1.65 }}>
               {t('cta_subtitle')}
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
               <Link
                 href="/#flats"
-                className="inline-flex items-center gap-2 px-7 py-4 bg-[var(--color-ink-900)] text-[var(--color-ink-50)] rounded-xl font-semibold text-[15px] hover:bg-[var(--color-brand-800)] transition-all hover:-translate-y-0.5"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 8,
+                  padding: '14px 28px',
+                  background: '#0d2218', color: '#fff',
+                  borderRadius: 12, fontWeight: 600, fontSize: 15,
+                  textDecoration: 'none', transition: 'background 0.2s',
+                }}
+                className="hover:bg-[#065f46]"
               >
                 {t('cta_flats')}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </Link>
               <a
                 href="tel:+998915057774"
-                className="inline-flex items-center gap-2 px-7 py-4 text-[var(--color-ink-900)] border border-[var(--color-brand-800)]/20 rounded-xl font-medium text-[15px] hover:bg-[var(--color-brand-50)] transition-colors"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 8,
+                  padding: '14px 28px',
+                  color: '#0d2218',
+                  border: '1px solid rgba(0,0,0,0.12)',
+                  borderRadius: 12, fontWeight: 500, fontSize: 15,
+                  textDecoration: 'none', background: 'rgba(255,255,255,0.8)',
+                }}
               >
                 +998 91 505 77 74
               </a>
@@ -335,8 +444,48 @@ export default async function ProjectPage({
           </div>
         </section>
       </main>
+
       <Footer />
       <BackToTop />
+
+      <style>{`
+        @keyframes scrollPulse {
+          0%, 100% { opacity: 0.4; transform: translateX(-50%) scaleY(0.8); }
+          50%       { opacity: 1;   transform: translateX(-50%) scaleY(1); }
+        }
+        @keyframes featureIn {
+          from { opacity: 0; transform: translateY(12px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .lg\\:grid-cols-4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        @media (max-width: 768px) {
+          .lg\\:grid-cols-4 {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+      `}</style>
     </>
+  );
+}
+
+function StatItem({ label, value, accent }: { label: string; value: string; accent: string }) {
+  return (
+    <div>
+      <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.2px', color: 'rgba(255,255,255,0.35)', marginBottom: 8 }}>
+        {label}
+      </div>
+      <div style={{
+        fontFamily: "'Instrument Serif', Georgia, serif",
+        fontSize: 'clamp(24px, 3vw, 36px)',
+        letterSpacing: '-0.01em',
+        color: '#fff',
+        lineHeight: 1,
+      }}>
+        {value}
+      </div>
+      <div style={{ width: 24, height: 2, background: accent, borderRadius: 1, marginTop: 10, opacity: 0.6 }} />
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales, Locale, defaultLocale } from '@/lib/i18n/config';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
 import '../globals.css';
 
 const display = Instrument_Serif({
@@ -173,6 +174,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body>
+        <LoadingScreen />
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>
