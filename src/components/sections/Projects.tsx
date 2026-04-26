@@ -36,7 +36,7 @@ const projects: ProjectData[] = [
     type: 'Premium',
     address: "Qo'qon shahri, Farg'ona viloyati",
     delivery: '2026',
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80',
+    image: '/assets/project-1.jpg',
     status: 'active',
     mapUrl: 'https://maps.app.goo.gl/pgLt4MBjRTDFqBQG8',
   },
@@ -47,7 +47,7 @@ const projects: ProjectData[] = [
     type: 'Biznes',
     address: "Qo'qon shahri, Farg'ona viloyati",
     delivery: '2026',
-    image: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80',
+    image: '/assets/project-2.jpg',
     status: 'active',
     mapUrl: 'https://maps.app.goo.gl/bhvra3SkP24CLtMz5',
   },
@@ -58,16 +58,16 @@ const projects: ProjectData[] = [
     type: 'Komfort',
     address: "Yaypan shahri, Farg'ona viloyati",
     delivery: 'Noaniq',
-    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80',
+    image: '/assets/project-3.jpg',
     status: 'coming-soon',
     mapUrl: 'https://maps.app.goo.gl/pRMqzgSBat8sgACU8',
   },
 ];
 
 const statusConfig = {
-  active: { label: 'Sotuvda', cls: 'bg-[var(--color-brand-600)]/90 text-white' },
-  'coming-soon': { label: 'Tez kunda', cls: 'bg-amber-500/90 text-white' },
-  completed: { label: 'Tugallangan', cls: 'bg-[var(--color-ink-700)]/80 text-white' },
+  active: { label: 'Sotuvda', bg: 'rgba(6,95,70,0.85)', fg: '#fff' },
+  'coming-soon': { label: 'Tez kunda', bg: 'rgba(180,83,9,0.85)', fg: '#fff' },
+  completed: { label: 'Tugallangan', bg: 'rgba(30,30,30,0.75)', fg: '#fff' },
 };
 
 export function Projects() {
@@ -78,10 +78,7 @@ export function Projects() {
     <section
       id="projects"
       ref={sectionRef as React.RefObject<HTMLElement>}
-      className="py-20 lg:py-28 scroll-mt-20"
-      style={{
-        background: 'linear-gradient(180deg, #ffffff 0%, #f7faf8 50%, #ffffff 100%)',
-      }}
+      className="py-20 lg:py-28 scroll-mt-20 bg-marble"
     >
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
 
@@ -95,21 +92,52 @@ export function Projects() {
           }}
         >
           <div>
-            <p className="text-[var(--color-brand-700)] text-xs uppercase tracking-[0.3em] font-semibold mb-3">
+            <p style={{
+              color: 'var(--color-brand-700)',
+              fontSize: 11,
+              textTransform: 'uppercase',
+              letterSpacing: '0.3em',
+              fontWeight: 700,
+              marginBottom: 12,
+            }}>
               {t('eyebrow')}
             </p>
-            <h2 className="text-[var(--color-ink-900)] text-3xl lg:text-[44px] font-bold leading-tight tracking-tight uppercase">
+            <h2 style={{
+              fontFamily: "'Instrument Serif', Georgia, serif",
+              fontSize: 'clamp(28px, 4vw, 48px)',
+              color: 'var(--color-ink-900)',
+              letterSpacing: '-0.025em',
+              lineHeight: 1.05,
+              fontWeight: 400,
+              margin: 0,
+            }}>
               {t('headline')}{' '}
-              <span className="text-[var(--color-brand-700)]">{t('headline_accent')}</span>{' '}
+              <em style={{ fontStyle: 'normal', color: 'var(--color-brand-800)' }}>
+                {t('headline_accent')}
+              </em>{' '}
               {t('headline_end')}
             </h2>
           </div>
           <Link
             href="/flats"
-            className="hidden lg:inline-flex items-center gap-2 text-[var(--color-brand-700)] font-semibold text-sm hover:gap-3 transition-all"
+            style={{
+              display: 'none',
+              alignItems: 'center',
+              gap: 8,
+              color: 'var(--color-brand-700)',
+              fontWeight: 600,
+              fontSize: 14,
+              textDecoration: 'none',
+            }}
+            className="lg:!inline-flex hover:gap-3 transition-all"
           >
             Hammasini ko&apos;rish
-            <span className="w-8 h-8 rounded-full bg-[var(--color-brand-700)] text-white flex items-center justify-center">
+            <span style={{
+              width: 32, height: 32, borderRadius: '50%',
+              background: 'var(--color-brand-700)',
+              color: '#fff',
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -118,89 +146,176 @@ export function Projects() {
         </div>
 
         {/* Grid — 3 projects */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 24 }}>
           {projects.map((p, i) => {
             const s = statusConfig[p.status];
             return (
               <article
                 key={p.slug}
-                className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-[var(--color-ink-200)] hover:border-[var(--color-brand-300)] hover:shadow-xl hover:shadow-[var(--color-brand-900)]/8 transition-all duration-500"
                 style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  background: '#fff',
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  border: '1px solid rgba(6,95,70,0.08)',
+                  boxShadow: '0 2px 12px rgba(0,0,0,0.04)',
+                  transition: 'transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease',
                   opacity: inView ? 1 : 0,
                   transform: inView ? 'translateY(0)' : 'translateY(32px)',
-                  transition: `opacity 0.6s ease ${i * 0.12}s, transform 0.6s ease ${i * 0.12}s, border-color 0.3s, box-shadow 0.3s`,
+                }}
+                className="project-card"
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.transform = 'translateY(-4px)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '0 20px 40px -8px rgba(6,95,70,0.18)';
+                  (e.currentTarget as HTMLElement).style.borderColor = 'rgba(6,95,70,0.22)';
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 12px rgba(0,0,0,0.04)';
+                  (e.currentTarget as HTMLElement).style.borderColor = 'rgba(6,95,70,0.08)';
                 }}
               >
-                {/* Image */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-ink-100)]">
-                  <Image
-                    src={p.image}
-                    alt={p.title}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                  <span className={`absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${s.cls}`}>
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
-                    {s.label}
-                  </span>
-                </div>
-
-                {/* Card body */}
-                <div className="flex flex-col flex-1 p-5 lg:p-6">
-                  <span className="text-[11px] text-[var(--color-brand-700)] uppercase tracking-[0.18em] font-semibold">
-                    {p.phase}
-                  </span>
-                  <h3 className="mt-2 text-xl font-bold text-[var(--color-ink-900)] tracking-tight group-hover:text-[var(--color-brand-800)] transition-colors">
-                    {p.title}
-                  </h3>
-
-                  <div className="mt-4 space-y-2 flex-1">
-                    <Row label="Toifa" value={p.type} />
-                    <Row label="Manzil" value={p.address} />
-                    <Row label="Topshirish" value={p.delivery} accent />
+                {/* Entire card is a link — navigate to project page */}
+                <Link
+                  href={`/projects/${p.slug}`}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    flex: 1,
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    opacity: inView ? 1 : 0,
+                    transition: `opacity 0.6s ease ${i * 0.12}s`,
+                  }}
+                >
+                  {/* Image */}
+                  <div style={{ position: 'relative', aspectRatio: '16/10', overflow: 'hidden', background: '#e8e6e0' }}>
+                    <Image
+                      src={p.image}
+                      alt={p.title}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      style={{ objectFit: 'cover', transition: 'transform 0.7s ease' }}
+                      className="project-card-img"
+                    />
+                    <div style={{
+                      position: 'absolute', inset: 0,
+                      background: 'linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 50%)',
+                    }} />
+                    {/* Status badge */}
+                    <span style={{
+                      position: 'absolute', top: 16, left: 16,
+                      display: 'inline-flex', alignItems: 'center', gap: 6,
+                      padding: '5px 12px',
+                      borderRadius: 100,
+                      fontSize: 10, fontWeight: 700,
+                      textTransform: 'uppercase', letterSpacing: '0.08em',
+                      background: s.bg, color: s.fg,
+                    }}>
+                      <span style={{ width: 5, height: 5, borderRadius: '50%', background: 'currentColor', display: 'inline-block' }} />
+                      {s.label}
+                    </span>
+                    {/* Phase */}
+                    <span style={{
+                      position: 'absolute', bottom: 16, right: 16,
+                      fontSize: 10, fontWeight: 700,
+                      textTransform: 'uppercase', letterSpacing: '0.2em',
+                      color: 'rgba(255,255,255,0.7)',
+                    }}>
+                      {p.phase}
+                    </span>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-[var(--color-ink-100)] flex items-center gap-4">
-                    <Link
-                      href={`/projects/${p.slug}`}
-                      className="text-sm font-semibold text-[var(--color-brand-700)] flex items-center gap-2 hover:gap-3 transition-all"
-                    >
-                      Loyiha haqida
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  {/* Card body */}
+                  <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: '20px 22px 18px' }}>
+                    <h3 style={{
+                      fontFamily: "'Instrument Serif', Georgia, serif",
+                      fontSize: 22,
+                      fontWeight: 400,
+                      color: 'var(--color-ink-900)',
+                      letterSpacing: '-0.02em',
+                      margin: '0 0 14px',
+                      lineHeight: 1.15,
+                    }}>
+                      {p.title}
+                    </h3>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
+                      <Row label="Toifa" value={p.type} />
+                      <Row label="Manzil" value={p.address} />
+                      <Row label="Topshirish" value={p.delivery} accent />
+                    </div>
+
+                    {/* Bottom action */}
+                    <div style={{
+                      marginTop: 18, paddingTop: 16,
+                      borderTop: '1px solid rgba(6,95,70,0.08)',
+                      display: 'flex', alignItems: 'center', gap: 6,
+                      color: 'var(--color-brand-700)',
+                      fontSize: 13, fontWeight: 600,
+                    }}>
+                      Loyiha haqida batafsil
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                         <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
-                    </Link>
-                    <a
-                      href={p.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-medium text-[var(--color-ink-400)] hover:text-[var(--color-brand-700)] flex items-center gap-1 transition-colors"
-                    >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/>
-                        <circle cx="12" cy="10" r="3"/>
-                      </svg>
-                      Xarita
-                    </a>
+                    </div>
                   </div>
-                </div>
+                </Link>
+
+                {/* Map link — outside the main Link to avoid nesting */}
+                <a
+                  href={p.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 6,
+                    padding: '10px 22px',
+                    borderTop: '1px solid rgba(6,95,70,0.06)',
+                    fontSize: 11, color: 'var(--color-ink-400)',
+                    textDecoration: 'none', fontWeight: 500,
+                    transition: 'color 0.15s ease',
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-brand-700)')}
+                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-ink-400)')}
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  Xaritada ko&apos;rish
+                </a>
               </article>
             );
           })}
         </div>
 
         {/* Mobile "see all" */}
-        <div className="lg:hidden mt-8 text-center">
+        <div className="lg:hidden" style={{ marginTop: 32, textAlign: 'center' }}>
           <Link
             href="/flats"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-brand-700)] text-white rounded-lg font-semibold text-sm"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              padding: '14px 28px',
+              background: 'var(--color-brand-700)',
+              color: '#fff',
+              borderRadius: 12, fontWeight: 600, fontSize: 14,
+              textDecoration: 'none',
+            }}
           >
             Hammasini ko&apos;rish
           </Link>
         </div>
       </div>
+
+      <style>{`
+        .project-card:hover .project-card-img {
+          transform: scale(1.06);
+        }
+        @media (min-width: 1024px) {
+          .lg\\:!inline-flex { display: inline-flex !important; }
+        }
+      `}</style>
     </section>
   );
 }
@@ -208,8 +323,8 @@ export function Projects() {
 function Row({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div>
-      <span className="text-[11px] text-[var(--color-ink-400)] uppercase tracking-wider">{label}: </span>
-      <span className={`text-sm font-semibold ${accent ? 'text-[var(--color-brand-700)]' : 'text-[var(--color-ink-800)]'}`}>
+      <span style={{ fontSize: 10, color: 'var(--color-ink-400)', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>{label}: </span>
+      <span style={{ fontSize: 13, fontWeight: 600, color: accent ? 'var(--color-brand-700)' : 'var(--color-ink-800)' }}>
         {value}
       </span>
     </div>

@@ -11,6 +11,8 @@ import { useFilterState } from '@/lib/filters/useFilterState';
 import { useCompare, getComparedApartments } from '@/lib/filters/useCompare';
 import { applyFilters, computeBounds } from '@/lib/filters/apply';
 import { countActiveFilters } from '@/lib/filters/types';
+import { Navbar } from '@/components/navigation/Navbar';
+import { Footer } from '@/components/sections/Footer';
 
 /**
  * Flats sahifasi — filter + compare bilan to'liq UX.
@@ -20,9 +22,13 @@ import { countActiveFilters } from '@/lib/filters/types';
  */
 export default function FlatsPage() {
   return (
-    <Suspense fallback={<LoadingScreen />}>
-      <FlatsPageInner />
-    </Suspense>
+    <>
+      <Navbar />
+      <Suspense fallback={<LoadingScreen />}>
+        <FlatsPageInner />
+      </Suspense>
+      <Footer />
+    </>
   );
 }
 
@@ -114,6 +120,7 @@ function FlatsPageInner() {
               Sizga mos <em>xonadonni</em> toping
             </h1>
           </div>
+
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
@@ -218,6 +225,7 @@ function FlatsPageInner() {
         .fp-page-header {
           background: var(--color-ink-50, #fdfcf9);
           border-bottom: 1px solid rgba(6, 95, 70, 0.08);
+          padding-top: 72px; /* account for fixed Navbar */
         }
         .fp-page-inner {
           max-width: 1400px;
