@@ -77,7 +77,7 @@ export function BuildingMap({
           const marker = L.marker([apt.position.lat, apt.position.lng], {
             icon,
             riseOnHover: true,
-            title: `${apt.code} \u2014 ${apt.name}`,
+            title: `${apt.code} — ${apt.name}`,
           });
 
           marker.on('click', () => onApartmentClick?.(apt.id));
@@ -174,7 +174,7 @@ export function BuildingMap({
         {/* Counter */}
         <div className="absolute top-4 left-4 z-[500] bg-[var(--color-ink-50)]/95 backdrop-blur-md rounded-xl px-4 py-2.5 shadow-lg border border-[var(--color-brand-800)]/10">
           <div className="text-[10px] uppercase tracking-wider text-[var(--color-ink-500)] font-semibold">
-            Ko\u2018rsatilmoqda
+            Ko‘rsatilmoqda
           </div>
           <div className="font-display text-xl text-[var(--color-ink-900)] tabular-nums mt-0.5">
             {filtered.length}

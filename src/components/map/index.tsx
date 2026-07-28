@@ -11,7 +11,7 @@ export const ProjectsMap = dynamic(
   () => import('./ProjectsMap').then((mod) => ({ default: mod.ProjectsMap })),
   {
     ssr: false,
-    loading: () => <MapSkeleton label="Shahar xaritasi yuklanmoqda\u2026" />,
+    loading: () => <MapSkeleton label="Shahar xaritasi yuklanmoqda…" />,
   },
 );
 
@@ -19,7 +19,7 @@ export const BuildingMap = dynamic(
   () => import('./BuildingMap').then((mod) => ({ default: mod.BuildingMap })),
   {
     ssr: false,
-    loading: () => <MapSkeleton label="Bino xaritasi yuklanmoqda\u2026" />,
+    loading: () => <MapSkeleton label="Bino xaritasi yuklanmoqda…" />,
   },
 );
 

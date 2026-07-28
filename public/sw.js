@@ -1,8 +1,9 @@
 // Salom City \u2014 Service Worker
 // Minimal strategy: offline shell + network-first for HTML
 
-const CACHE = 'salomcity-v1';
-const SHELL = ['/', '/offline'];
+const CACHE = 'salomcity-v2';
+const OFFLINE_URL = '/offline.html';
+const SHELL = [OFFLINE_URL];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
@@ -33,7 +34,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((c) => c.put(req, clone));
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('/offline'))),
+        .catch(() => caches.match(req).then((r) => r || caches.match(OFFLINE_URL))),
     );
     return;
   }

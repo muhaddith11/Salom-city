@@ -27,7 +27,7 @@ export function Footer() {
   const tNav = useTranslations('nav');
 
   const navLinks = [
-    { href: '/#about', label: tNav('about') },
+    { href: '/about', label: tNav('about') },
     { href: '/#projects', label: tNav('projects') },
     { href: '/map', label: tNav('map') },
     { href: '/flats', label: tNav('flats') },
@@ -77,9 +77,9 @@ export function Footer() {
             <ul className="space-y-3">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-sm hover:text-[var(--color-brand-300)] transition-colors">
+                  <Link href={l.href} className="text-sm hover:text-[var(--color-brand-300)] transition-colors">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

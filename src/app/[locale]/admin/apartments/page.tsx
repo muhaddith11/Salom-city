@@ -31,7 +31,7 @@ export default function AdminApartmentsPage() {
     setLoading(true);
     try {
       const res = await fetch('/api/admin/apartments');
-      if (!res.ok) throw new Error('Yuklab bo\u2018lmadi');
+      if (!res.ok) throw new Error('Yuklab bo‘lmadi');
       const data = await res.json();
       setItems(data.items);
     } catch (e) {
@@ -64,7 +64,7 @@ export default function AdminApartmentsPage() {
   const handleDelete = async (apt: AdminApartment) => {
     if (
       !confirm(
-        `"${apt.code} \u2014 ${apt.name}" xonadonini o\u2018chirishni tasdiqlaysizmi?`,
+        `"${apt.code} — ${apt.name}" xonadonini o‘chirishni tasdiqlaysizmi?`,
       )
     ) {
       return;
@@ -73,7 +73,7 @@ export default function AdminApartmentsPage() {
       method: 'DELETE',
     });
     if (!res.ok) {
-      alert('O\u2018chirib bo\u2018lmadi');
+      alert('O‘chirib bo‘lmadi');
       return;
     }
     setItems((prev) => prev.filter((i) => i.id !== apt.id));
@@ -191,11 +191,11 @@ export default function AdminApartmentsPage() {
                     )}
                   </td>
                   <td className="muted">{apt.project}</td>
-                  <td className="num">{apt.area} m\u00b2</td>
+                  <td className="num">{apt.area} m²</td>
                   <td className="num">{apt.rooms}</td>
-                  <td className="num">{apt.floor ?? '\u2014'}</td>
+                  <td className="num">{apt.floor ?? '—'}</td>
                   <td className="num">
-                    {apt.price ? `$${apt.price.toLocaleString()}` : '\u2014'}
+                    {apt.price ? `$${apt.price.toLocaleString()}` : '—'}
                   </td>
                   <td>
                     <StatusBadge status={apt.status} />
@@ -215,7 +215,7 @@ export default function AdminApartmentsPage() {
                       type="button"
                       onClick={() => handleDelete(apt)}
                       className="btn-icon btn-icon-danger"
-                      title="O\u2018chirish"
+                      title="O‘chirish"
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                         <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M5 6l1 14a2 2 0 002 2h8a2 2 0 002-2l1-14" strokeLinecap="round" strokeLinejoin="round" />

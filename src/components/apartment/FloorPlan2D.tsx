@@ -183,7 +183,7 @@ export function FloorPlan2D({ plan }: FloorPlan2DProps) {
       </div>
 
       <p className="plan-hint">
-        \u00b7 {trn('plan_hint')}
+        · {trn('plan_hint')}
       </p>
 
       <style jsx>{`

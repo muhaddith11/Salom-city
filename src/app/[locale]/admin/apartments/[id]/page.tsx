@@ -26,7 +26,7 @@ export default function EditApartmentPage({ params }: EditPageProps) {
           if (!cancelled) setNotFound(true);
           return;
         }
-        if (!res.ok) throw new Error('Yuklab bo\u2018lmadi');
+        if (!res.ok) throw new Error('Yuklab bo‘lmadi');
         const a = await res.json();
         if (cancelled) return;
 
@@ -76,7 +76,7 @@ export default function EditApartmentPage({ params }: EditPageProps) {
     return (
       <AdminLayout title="Topilmadi">
         <div style={{ padding: 40, textAlign: 'center', color: '#5c6b65' }}>
-          Xonadon topilmadi yoki o\u2018chirilgan.
+          Xonadon topilmadi yoki o‘chirilgan.
         </div>
       </AdminLayout>
     );
@@ -86,7 +86,7 @@ export default function EditApartmentPage({ params }: EditPageProps) {
     return (
       <AdminLayout title="Tahrirlash">
         <div style={{ padding: 40, textAlign: 'center', color: '#5c6b65' }}>
-          Yuklanmoqda\u2026
+          Yuklanmoqda…
         </div>
       </AdminLayout>
     );

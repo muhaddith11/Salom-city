@@ -441,7 +441,7 @@ export function CompareModal({
             position: relative;
           }
           .cm-cell.is-best::after {
-            content: '\u2605';
+            content: '★';
             position: absolute;
             top: 12px;
             right: 12px;

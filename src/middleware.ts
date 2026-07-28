@@ -19,7 +19,6 @@ const authMiddleware = withAuth(
 );
 
 export default function middleware(req: NextRequest): NextResponse {
-  console.log('Middleware running for:', req.nextUrl.pathname);
   const isAdminPage = /^\/[a-z]{2}\/admin/.test(req.nextUrl.pathname);
   const isLoginPage = /^\/[a-z]{2}\/admin\/login/.test(req.nextUrl.pathname);
 
@@ -36,6 +35,6 @@ export const config = {
     // Match all locales
     '/(uz|ru|en)/:path*',
     // Match everything except static files and api
-    '/((?!api|_next|_static|assets|favicon.ico|sw.js|manifest.webmanifest).*)',
+    '/((?!api|_next|_static|assets|favicon.ico|sw.js|offline.html|manifest.webmanifest).*)',
   ],
 };

@@ -45,7 +45,7 @@ export function LanguageSwitcher() {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Tilni o\u2018zgartirish"
+        aria-label="Tilni o‘zgartirish"
         className={`ls-trigger ${isPending ? 'ls-pending' : ''}`}
         disabled={isPending}
       >

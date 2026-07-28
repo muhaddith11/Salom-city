@@ -45,7 +45,7 @@ export function ApartmentViewer3D({ model }: ApartmentViewer3DProps) {
       'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
     script.onload = () => setScriptLoaded(true);
     script.onerror = () =>
-      setError('3D kutubxonasini yuklab bo\u2018lmadi');
+      setError('3D kutubxonasini yuklab bo‘lmadi');
     document.head.appendChild(script);
   }, []);
 
@@ -90,7 +90,7 @@ export function ApartmentViewer3D({ model }: ApartmentViewer3DProps) {
             }}
             src={model.src}
             poster={model.poster}
-            alt="Xonadon 3D ko\u2018rinishi"
+            alt="Xonadon 3D ko‘rinishi"
             camera-controls
             auto-rotate
             auto-rotate-delay={3000}

@@ -241,7 +241,7 @@ function ProjectPopup({
             {project.priceFrom && (
               <div>
                 <div className="text-[10px] uppercase tracking-wider text-[var(--color-ink-500)] font-medium">
-                  Boshlang\u2018ich narx
+                  Boshlang‘ich narx
                 </div>
                 <div className="font-display text-lg text-[var(--color-brand-800)] tabular-nums">
                   ${project.priceFrom.toLocaleString('en-US')}

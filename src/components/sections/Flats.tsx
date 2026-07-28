@@ -175,7 +175,7 @@ function FlatCard({
           </h3>
         </div>
         <div className="flex items-center gap-3 mt-2 text-sm text-[var(--color-ink-600)]">
-          <span>{apt.area} m\u00b2</span>
+          <span>{apt.area} m²</span>
           <span className="w-1 h-1 rounded-full bg-[var(--color-ink-300)]" />
           <span>{apt.rooms} {t('rooms')}</span>
           {apt.floor !== undefined && (

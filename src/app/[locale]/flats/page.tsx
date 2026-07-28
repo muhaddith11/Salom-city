@@ -430,7 +430,7 @@ function FlatCard({
         disabled={compareDisabled}
         className={`card-compare ${isInCompare ? 'is-active' : ''}`}
         aria-pressed={isInCompare}
-        aria-label={isInCompare ? 'Taqqoslashdan olib tashlash' : 'Taqqoslashga qo\u2018shish'}
+        aria-label={isInCompare ? 'Taqqoslashdan olib tashlash' : 'Taqqoslashga qo‘shish'}
       >
         {isInCompare ? (
           <>
@@ -662,8 +662,8 @@ function EmptyState({
         }}
       >
         {hasFilter
-          ? 'Filterga mos xonadon topilmadi. Filterlarni kengaytirib ko\u2018ring.'
-          : 'Xonadonlar tez orada qo\u2018shiladi.'}
+          ? 'Filterga mos xonadon topilmadi. Filterlarni kengaytirib ko‘ring.'
+          : 'Xonadonlar tez orada qo‘shiladi.'}
       </p>
       {hasFilter && (
         <button

@@ -146,7 +146,7 @@ function LoginForm() {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+                  placeholder="••••••••"
                   autoComplete="current-password"
                   required
                   minLength={8}
@@ -156,7 +156,7 @@ function LoginForm() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   className="login-password-toggle"
-                  aria-label={showPassword ? 'Parolni yashirish' : 'Parolni ko\u2018rsatish'}
+                  aria-label={showPassword ? 'Parolni yashirish' : 'Parolni ko‘rsatish'}
                   tabIndex={-1}
                 >
                   {showPassword ? (

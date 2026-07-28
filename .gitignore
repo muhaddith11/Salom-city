@@ -50,3 +50,6 @@ Thumbs.db
 /node_modules/.prisma
 
 .vercel
+
+# Claude Code local tooling
+.claude/

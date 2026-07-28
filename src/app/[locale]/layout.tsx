@@ -43,15 +43,15 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const titles: Record<string, string> = {
-    uz: 'Salom City Development \u2014 Zamonaviy turar-joy majmuasi',
-    ru: 'Salom City Development \u2014 \u0421\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0439 \u0436\u0438\u043b\u043e\u0439 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441',
-    en: 'Salom City Development \u2014 Modern Residential Complex',
+    uz: 'Salom City Development — Zamonaviy turar-joy majmuasi',
+    ru: 'Salom City Development — Современный жилой комплекс',
+    en: 'Salom City Development — Modern Residential Complex',
   };
 
   const descs: Record<string, string> = {
-    uz: 'Salom City Development \u2014 zamonaviy xonadonlar, qulay infratuzilma va yuqori sifatli qurilish.',
-    ru: 'Salom City Development \u2014 \u0441\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0435 \u043a\u0432\u0430\u0440\u0442\u0438\u0440\u044b, \u0443\u0434\u043e\u0431\u043d\u0430\u044f \u0438\u043d\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u0430.',
-    en: 'Salom City Development \u2014 premium apartments, modern infrastructure and high quality construction.',
+    uz: 'Salom City Development — zamonaviy xonadonlar, qulay infratuzilma va yuqori sifatli qurilish.',
+    ru: 'Salom City Development — современные квартиры, удобная инфраструктура.',
+    en: 'Salom City Development — premium apartments, modern infrastructure and high quality construction.',
   };
 
   const title = titles[locale] ?? titles[defaultLocale];
@@ -61,7 +61,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL('https://salomcity.uz'),
-    title: { default: title, template: `%s \u00b7 Salom City` },
+    title: { default: title, template: `%s · Salom City` },
     description,
     keywords: [
       'salom city',
@@ -71,7 +71,7 @@ export async function generateMetadata({
       'turar-joy',
       'xonadonlar',
       'apartments',
-      '\u043a\u0432\u0430\u0440\u0442\u0438\u0440\u044b',
+      'квартиры',
     ],
     authors: [{ name: 'Salom City Development' }],
     formatDetection: { email: false, address: false, telephone: true },
@@ -116,7 +116,11 @@ export async function generateMetadata({
       },
     },
     icons: {
-      icon: '/assets/logo.png',
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/assets/icon-192.png', type: 'image/png', sizes: '192x192' },
+        { url: '/assets/icon-512.png', type: 'image/png', sizes: '512x512' },
+      ],
       apple: '/assets/apple-touch-icon.png',
     },
     manifest: '/manifest.webmanifest',
@@ -128,11 +132,12 @@ const organizationJsonLd = {
   '@type': 'Organization',
   name: 'Salom City Development',
   url: 'https://salomcity.uz/',
-  logo: 'https://salomcity.uz/assets/salomcity-logo.png',
+  logo: 'https://salomcity.uz/assets/logo.png',
   sameAs: [
-    'https://t.me/salom_city',
+    'https://t.me/salom_city_manager',
     'https://www.instagram.com/salomcity.uz',
-    'https://www.facebook.com/salomcity',
+    'https://www.facebook.com/salomqoqoncity',
+    'https://www.youtube.com/channel/UCTCt2juo-rR1yNVFJ4y2itQ',
   ],
   contactPoint: {
     '@type': 'ContactPoint',

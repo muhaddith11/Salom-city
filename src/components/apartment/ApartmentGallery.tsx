@@ -44,7 +44,7 @@ export function ApartmentGallery({ images }: ApartmentGalleryProps) {
   };
 
   if (images.length === 0) {
-    return <div className="gal-empty">Rasmlar hali qo\u2018shilmagan</div>;
+    return <div className="gal-empty">Rasmlar hali qo‘shilmagan</div>;
   }
 
   const current = images[index];

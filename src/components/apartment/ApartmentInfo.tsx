@@ -29,7 +29,7 @@ export function ApartmentInfo({ apartment }: ApartmentInfoProps) {
       {/* Top specs grid */}
       <div className="info-specs">
         <Spec label="Xonalar" value={`${apartment.rooms} xonali`} />
-        <Spec label="{t('area')}" value={`${apartment.area} m\u00b2`} />
+        <Spec label="{t('area')}" value={`${apartment.area} m²`} />
         {apartment.floor !== undefined && (
           <Spec label="Qavat" value={`${apartment.floor}`} />
         )}
@@ -56,7 +56,7 @@ export function ApartmentInfo({ apartment }: ApartmentInfoProps) {
               <div key={i} className="info-room">
                 <span className="info-room-name">{r.name}</span>
                 <span className="info-room-dots" aria-hidden="true" />
-                <span className="info-room-area">{r.area} m\u00b2</span>
+                <span className="info-room-area">{r.area} m²</span>
               </div>
             ))}
           </div>

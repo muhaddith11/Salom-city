@@ -142,7 +142,7 @@ export function ApartmentForm({
           }
           setFieldErrors(errs);
         }
-        throw new Error(data.error ?? 'Saqlab bo\u2018lmadi');
+        throw new Error(data.error ?? 'Saqlab bo‘lmadi');
       }
 
       if (onSuccess) onSuccess(data.id);
@@ -212,7 +212,7 @@ export function ApartmentForm({
               required
             />
           </Field>
-          <Field label="Umumiy maydon (m\u00b2) *" error={fieldErrors.area}>
+          <Field label="Umumiy maydon (m²) *" error={fieldErrors.area}>
             <input
               type="number"
               step="0.01"
@@ -239,8 +239,8 @@ export function ApartmentForm({
             />
           </Field>
           <Field
-            label="m\u00b2 narxi (USD)"
-            hint="Bo\u2018sh qoldirsangiz, avtomatik hisoblanadi"
+            label="m² narxi (USD)"
+            hint="Bo‘sh qoldirsangiz, avtomatik hisoblanadi"
             error={fieldErrors.pricePerSqm}
           >
             <input
@@ -272,7 +272,7 @@ export function ApartmentForm({
             value={values.description}
             onChange={(e) => update('description', e.target.value)}
             rows={4}
-            placeholder="Xonadon haqida qisqa tavsif\u2026"
+            placeholder="Xonadon haqida qisqa tavsif…"
           />
         </Field>
       </Section>
@@ -307,7 +307,7 @@ export function ApartmentForm({
               type="url"
               value={values.model3dUrl}
               onChange={(e) => update('model3dUrl', e.target.value)}
-              placeholder="https://\u2026model.glb"
+              placeholder="https://…model.glb"
             />
           </Field>
 
@@ -319,7 +319,7 @@ export function ApartmentForm({
                 update('model3dPosterPublicId', publicId ?? '');
               }}
               folder="salomcity/3d-posters"
-              placeholder="3D poster yuklang (model yuklangunga qadar ko\u2018rsatiladi)"
+              placeholder="3D poster yuklang (model yuklangunga qadar ko‘rsatiladi)"
               previewHeight={160}
             />
           </Field>
@@ -363,7 +363,7 @@ export function ApartmentForm({
                 checked={values.isPublished}
                 onChange={(e) => update('isPublished', e.target.checked)}
               />
-              <span>Saytda ko\u2018rsatilsin</span>
+              <span>Saytda ko‘rsatilsin</span>
             </label>
           </Field>
           <Field label="Tartib raqami" hint="Kichik sonlar yuqoriroq chiqadi">
@@ -388,9 +388,9 @@ export function ApartmentForm({
         </button>
         <button type="submit" className="btn-primary" disabled={submitting}>
           {submitting
-            ? 'Saqlanmoqda\u2026'
+            ? 'Saqlanmoqda…'
             : isEdit
-              ? 'O\u2018zgarishlarni saqlash'
+              ? 'O‘zgarishlarni saqlash'
               : 'Yaratish'}
         </button>
       </div>
@@ -620,7 +620,7 @@ function RoomsManager({
   return (
     <div className="rooms">
       {rooms.length === 0 && (
-        <p className="muted">Hali xonalar qo\u2018shilmagan.</p>
+        <p className="muted">Hali xonalar qo‘shilmagan.</p>
       )}
       {rooms.map((r, i) => (
         <div key={i} className="room-row">
@@ -635,15 +635,15 @@ function RoomsManager({
             step="0.01"
             value={r.area}
             onChange={(e) => update(i, 'area', e.target.value)}
-            placeholder="m\u00b2"
+            placeholder="m²"
           />
           <button type="button" onClick={() => remove(i)} className="danger">
-            \u2715
+            ✕
           </button>
         </div>
       ))}
       <button type="button" onClick={add} className="add-btn">
-        + Xona qo\u2018shish
+        + Xona qo‘shish
       </button>
 
       <style jsx>{`
@@ -736,7 +736,7 @@ function FeaturesManager({
           placeholder="Xususiyatni kiriting va Enter bosing"
         />
         <button type="button" onClick={add} className="add-btn">
-          Qo\u2018shish
+          Qo‘shish
         </button>
       </div>
       {features.length > 0 && (
@@ -744,8 +744,8 @@ function FeaturesManager({
           {features.map((f) => (
             <span key={f} className="chip">
               {f}
-              <button type="button" onClick={() => remove(f)} aria-label={`${f} ni o\u2018chirish`}>
-                \u2715
+              <button type="button" onClick={() => remove(f)} aria-label={`${f} ni o‘chirish`}>
+                ✕
               </button>
             </span>
           ))}

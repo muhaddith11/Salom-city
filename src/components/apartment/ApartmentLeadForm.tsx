@@ -52,8 +52,22 @@ export function ApartmentLeadForm({
       project: apartment.project,
     };
 
+    // Reklama kampaniyasi UTM parametrlarini sahifa URL'idan olib,
+    // API'ga uzatamiz (API ularni req.url'dan o'qiydi).
+    let target = endpoint;
+    if (typeof window !== 'undefined') {
+      const pageParams = new URLSearchParams(window.location.search);
+      const utmParams = new URLSearchParams();
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
+        const value = pageParams.get(key);
+        if (value) utmParams.set(key, value);
+      }
+      const qs = utmParams.toString();
+      if (qs) target = `${endpoint}?${qs}`;
+    }
+
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(target, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -107,8 +121,8 @@ export function ApartmentLeadForm({
             </div>
             <h3 id="lf-title">Rahmat, {name.split(' ')[0]}!</h3>
             <p>
-              So\u2018rovingiz qabul qilindi. Menejerimiz 24 soat ichida
-              siz bilan bog\u2018lanadi.
+              So‘rovingiz qabul qilindi. Menejerimiz 24 soat ichida
+              siz bilan bog‘lanadi.
             </p>
             <button type="button" className="lf-submit" onClick={onClose}>
               Yopish
@@ -117,12 +131,12 @@ export function ApartmentLeadForm({
         ) : (
           <>
             <h3 id="lf-title" className="lf-title">
-              Maslahatchi bilan bog\u2018lanish
+              Maslahatchi bilan bog‘lanish
             </h3>
             <p className="lf-sub">
               <span className="lf-apt-code">{apartment.code}</span>
               <span>
-                {apartment.name} \u00b7 {apartment.area} m\u00b2 \u00b7{' '}
+                {apartment.name} · {apartment.area} m² ·{' '}
                 {apartment.project}
               </span>
             </p>

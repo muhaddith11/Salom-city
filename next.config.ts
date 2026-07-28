@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import path from 'node:path';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts');
@@ -6,6 +7,10 @@ const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts');
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+
+  // Pin the tracing root to this project so Next doesn't pick up a parent
+  // lockfile as the workspace root (silences the multi-lockfile warning).
+  outputFileTracingRoot: path.join(__dirname),
 
   images: {
     formats: ['image/avif', 'image/webp'],

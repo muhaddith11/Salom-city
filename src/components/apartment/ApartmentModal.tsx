@@ -90,11 +90,11 @@ export function ApartmentModal({
               </h2>
               <p className="apt-subtitle">
                 <span>{apartment.project}</span>
-                <span className="apt-dot">\u2022</span>
-                <span>{apartment.area} m\u00b2</span>
+                <span className="apt-dot">•</span>
+                <span>{apartment.area} m²</span>
                 {apartment.floor !== undefined && (
                   <>
-                    <span className="apt-dot">\u2022</span>
+                    <span className="apt-dot">•</span>
                     <span>{apartment.floor}-{t('floor')}</span>
                   </>
                 )}
@@ -114,7 +114,7 @@ export function ApartmentModal({
         </header>
 
         {/* Tabs */}
-        <nav className="apt-tabs" aria-label="Xonadon bo\u2018limlari">
+        <nav className="apt-tabs" aria-label="Xonadon bo‘limlari">
           {tabs
             .filter((t) => t.show)
             .map((tab) => (
@@ -155,12 +155,12 @@ export function ApartmentModal({
                 </span>
                 {apartment.pricePerSqm && (
                   <span className="apt-price-sqm">
-                    ${apartment.pricePerSqm.toLocaleString('en-US')} / m\u00b2
+                    ${apartment.pricePerSqm.toLocaleString('en-US')} / m²
                   </span>
                 )}
               </>
             ) : (
-              <span className="apt-price-request">Narx so\u2018rov bo\u2018yicha</span>
+              <span className="apt-price-request">Narx so‘rov bo‘yicha</span>
             )}
           </div>
           <button
@@ -172,8 +172,8 @@ export function ApartmentModal({
             {apartment.status === 'sold'
               ? 'Sotilgan'
               : apartment.status === 'reserved'
-                ? 'Band \u2014 ro\u2018yxatga turish'
-                : 'Qiziqtirdi \u2014 bog\u2018lanish'}
+                ? 'Band — ro‘yxatga turish'
+                : 'Qiziqtirdi — bog‘lanish'}
           </button>
         </footer>
 
