@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { Apartment } from '@/components/apartment/types';
@@ -92,9 +93,12 @@ export function CompareModal({
                   <th key={apt.id} className="cm-apt-col">
                     <div className="cm-apt-header">
                       {apt.gallery[0] && (
-                        <img
+                        <Image
                           src={apt.gallery[0].thumb ?? apt.gallery[0].src}
                           alt=""
+                          width={240}
+                          height={100}
+                          sizes="(max-width: 640px) 45vw, 240px"
                           className="cm-apt-img"
                         />
                       )}

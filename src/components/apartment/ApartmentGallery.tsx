@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { ApartmentImage } from './types';
 
 interface ApartmentGalleryProps {
@@ -56,12 +57,14 @@ export function ApartmentGallery({ images }: ApartmentGalleryProps) {
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
-        <img
+        <Image
           src={current.src}
           alt={current.alt}
+          fill
+          priority
+          sizes="(max-width: 640px) 100vw, 720px"
           className="gal-img"
-          loading="eager"
-          decoding="async"
+          style={{ objectFit: 'cover' }}
           key={current.src}
         />
         {images.length > 1 && (
@@ -105,11 +108,13 @@ export function ApartmentGallery({ images }: ApartmentGalleryProps) {
               aria-selected={i === index}
               role="tab"
             >
-              <img
+              <Image
                 src={img.thumb ?? img.src}
                 alt=""
+                width={90}
+                height={64}
+                sizes="90px"
                 loading="lazy"
-                decoding="async"
               />
             </button>
           ))}

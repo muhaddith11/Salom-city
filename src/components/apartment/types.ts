@@ -73,4 +73,9 @@ export interface ApartmentLeadPayload {
   apartmentId: string;
   apartmentCode: string;
   project: string;
+  /**
+   * Honeypot — foydalanuvchiga ko'rinmaydigan maydon.
+   * Odam bo'sh qoldiradi, bot esa to'ldiradi. Server tomonda tekshiriladi.
+   */
+  website?: string;
 }

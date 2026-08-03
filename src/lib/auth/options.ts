@@ -2,6 +2,12 @@ import type { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { prisma } from '@/lib/db/prisma';
 import { verifyPassword } from './password';
+import {
+  isLocked,
+  minutesUntilUnlock,
+  nextFailedLoginState,
+  LOCK_DURATION_MINUTES,
+} from './lockout';
 
 /**
  * NextAuth v4 konfiguratsiyasi.
@@ -11,9 +17,6 @@ import { verifyPassword } from './password';
  * - Brute force himoyasi: 5 marta noto'g'ri parol \u2192 15 daqiqa bloklangan
  * - Role-based \u2014 `ADMIN | EDITOR | VIEWER`
  */
-
-const MAX_FAILED_ATTEMPTS = 5;
-const LOCK_DURATION_MINUTES = 15;
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -44,10 +47,8 @@ export const authOptions: NextAuthOptions = {
         }
 
         // Akkaunt bloklanganmi
-        if (user.lockedUntil && user.lockedUntil > new Date()) {
-          const minutes = Math.ceil(
-            (user.lockedUntil.getTime() - Date.now()) / 60000,
-          );
+        if (isLocked(user.lockedUntil)) {
+          const minutes = minutesUntilUnlock(user.lockedUntil!);
           throw new Error(
             `Akkaunt vaqtincha bloklangan. Iltimos, ${minutes} daqiqadan so\u2018ng urinib ko\u2018ring.`,
           );
@@ -64,17 +65,12 @@ export const authOptions: NextAuthOptions = {
 
         if (!isValid) {
           // Muvaffaqiyatsiz urinish \u2014 counter'ni oshiramiz
-          const newFailedAttempts = user.failedAttempts + 1;
-          const shouldLock = newFailedAttempts >= MAX_FAILED_ATTEMPTS;
+          const { failedAttempts, lockedUntil, shouldLock } =
+            nextFailedLoginState(user.failedAttempts);
 
           await prisma.user.update({
             where: { id: user.id },
-            data: {
-              failedAttempts: newFailedAttempts,
-              lockedUntil: shouldLock
-                ? new Date(Date.now() + LOCK_DURATION_MINUTES * 60 * 1000)
-                : null,
-            },
+            data: { failedAttempts, lockedUntil },
           });
 
           if (shouldLock) {

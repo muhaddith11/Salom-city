@@ -24,6 +24,8 @@ export function ApartmentLeadForm({
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  // Honeypot — botlar to'ldiradigan yashirin maydon (odamlar ko'rmaydi).
+  const [website, setWebsite] = useState('');
 
   const validate = (): string | null => {
     if (name.trim().length < 2) return t('error_name');
@@ -50,6 +52,7 @@ export function ApartmentLeadForm({
       apartmentId: apartment.id,
       apartmentCode: apartment.code,
       project: apartment.project,
+      website, // honeypot — odatda bo'sh
     };
 
     // Reklama kampaniyasi UTM parametrlarini sahifa URL'idan olib,
@@ -142,6 +145,18 @@ export function ApartmentLeadForm({
             </p>
 
             <form onSubmit={onSubmit} className="lf-form">
+              {/* Honeypot — ko'zga ko'rinmaydi. Botlar to'ldiradi, odamlar yo'q. */}
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="lf-honeypot"
+              />
+
               <label className="lf-field">
                 <span>{t('name_label')}</span>
                 <input
@@ -289,6 +304,16 @@ export function ApartmentLeadForm({
             display: flex;
             flex-direction: column;
             gap: 14px;
+          }
+          /* Honeypot — ekrandan butunlay yashiriladi (display:none emas,
+             ba'zi botlar uni o'tkazib yuboradi; shuning uchun off-screen). */
+          .lf-honeypot {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
           }
           .lf-field {
             display: flex;

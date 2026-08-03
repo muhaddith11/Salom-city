@@ -2,19 +2,53 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createCrmProvider, createLeadSafe } from '@/lib/crm';
 import { prisma } from '@/lib/db/prisma';
 import { ApartmentLeadPayload } from '@/components/apartment/types';
+import { rateLimit, getClientIp } from '@/lib/rate-limit';
 
 /**
  * POST /api/leads
  *
  * Xonadon modal formadan keladigan lead'ni qabul qiladi:
- *   1. DB'ga saqlaydi (audit trail)
- *   2. CRM'ga yuboradi (Bitrix24 / AmoCRM)
- *   3. DB record'ini crmId bilan yangilaydi
+ *   1. Rate-limit + honeypot bilan spam/botlarni to'sadi
+ *   2. DB'ga saqlaydi (audit trail)
+ *   3. CRM'ga yuboradi (Bitrix24 / AmoCRM)
+ *   4. DB record'ini crmId bilan yangilaydi
  */
+
+// Bir IP uchun 10 daqiqada ko'pi bilan 5 ta lead.
+const RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json()) as Partial<ApartmentLeadPayload>;
+    // --- Rate limit (IP asosida) ---
+    const ip = getClientIp(req);
+    const rl = rateLimit(`leads:${ip}`, RATE_LIMIT);
+    if (!rl.success) {
+      return NextResponse.json(
+        {
+          error:
+            'Juda ko\u2018p so\u2018rov yuborildi. Iltimos, birozdan so\u2018ng qayta urinib ko\u2018ring.',
+        },
+        {
+          status: 429,
+          headers: {
+            'Retry-After': String(rl.retryAfterSec),
+            'X-RateLimit-Limit': String(rl.limit),
+            'X-RateLimit-Remaining': String(rl.remaining),
+          },
+        },
+      );
+    }
+
+    const body = (await req.json()) as Partial<ApartmentLeadPayload> & {
+      website?: string;
+    };
+
+    // --- Honeypot: botlar to'ldiradigan yashirin maydon ---
+    // To'ldirilgan bo'lsa \u2014 spam. Botni ogohlantirmaslik uchun "muvaffaqiyat"
+    // qaytaramiz, lekin hech narsa saqlamaymiz/CRM'ga yubormaymiz.
+    if (body.website && body.website.trim() !== '') {
+      return NextResponse.json({ ok: true, leadId: null }, { status: 201 });
+    }
 
     if (!body.name || !body.phone) {
       return NextResponse.json(

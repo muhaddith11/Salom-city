@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/navigation';
 
@@ -43,9 +44,11 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-4">
             <div className="mb-5">
-              <img
+              <Image
                 src="/assets/logo.png"
                 alt="Salom City Development"
+                width={150}
+                height={40}
                 className="h-10 w-auto"
               />
             </div>

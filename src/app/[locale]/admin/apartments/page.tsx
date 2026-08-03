@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { StatusBadge } from '@/components/admin/StatusBadge';
 
@@ -172,9 +173,12 @@ export default function AdminApartmentsPage() {
                 <tr key={apt.id}>
                   <td>
                     {apt.images[0] ? (
-                      <img
+                      <Image
                         src={apt.images[0].thumb ?? apt.images[0].src}
                         alt=""
+                        width={48}
+                        height={36}
+                        sizes="48px"
                         className="thumb"
                       />
                     ) : (

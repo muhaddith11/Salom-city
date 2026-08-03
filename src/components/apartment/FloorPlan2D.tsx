@@ -136,6 +136,13 @@ export function FloorPlan2D({ plan }: FloorPlan2DProps) {
         onTouchEnd={onTouchEnd}
         style={{ cursor: transform.scale > 1 ? 'grab' : 'zoom-in' }}
       >
+        {/*
+          Bu yerda ataylab next/image ishlatilmaydi: zoom/pan uchun rasmga
+          dinamik CSS `transform` (translate + scale) qo'llanadi va u `translate`
+          bilan markazlashtiriladi. next/image wrapper/fill pozitsiyalashi bu
+          erkin transform sxemasini buzadi. Shuning uchun xom <img> saqlanadi.
+        */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={plan.src}
           alt={plan.alt}

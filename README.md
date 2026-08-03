@@ -26,8 +26,8 @@ npm install
 cp .env.example .env.local
 # DATABASE_URL, NEXTAUTH_SECRET, Cloudinary, CRM ni sozlang
 
-# 3. Database
-npx prisma migrate dev --name init
+# 3. Database (commit qilingan migratsiyalarni qo'llaydi)
+npx prisma migrate dev
 npx prisma generate
 
 # 4. Birinchi admin
@@ -112,9 +112,19 @@ vercel --prod
 
 Dashboard → Environment Variables ga `.env.example` dagi hammasini kiriting.
 
+> **Migratsiya:** production DB'ga schema'ni qo'llash uchun deploy paytida
+> `npm run db:deploy` (`prisma migrate deploy`) ishga tushiring. Bu
+> `prisma/migrations/` dagi commit qilingan migratsiyalarni idempotent tarzda
+> qo'llaydi. Vercel'da buni Build Command'ga qo'shish mumkin:
+> `prisma migrate deploy && prisma generate && next build`.
+>
+> Agar DB allaqachon `db push` bilan yaratilgan bo'lsa, birinchi marta
+> baseline qiling: `npx prisma migrate resolve --applied 0_init`.
+
 ### O'z VPS
 
 ```bash
+npm run db:deploy      # migratsiyalarni qo'llash
 npm run build
 pm2 start npm --name salomcity -- start
 # Nginx reverse proxy + certbot HTTPS

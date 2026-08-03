@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 function useInView(threshold = 0.1) {
@@ -157,10 +158,12 @@ export function About() {
             {/* Right — building image */}
             <div className="relative">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-[var(--color-brand-950)] relative">
-                <img
+                <Image
                   src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80"
                   alt="Salom City binolari"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
                 />
                 {/* Overlay pattern */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-brand-950)]/80 via-transparent to-[var(--color-brand-950)]/40" />
@@ -168,9 +171,11 @@ export function About() {
                 {/* Floating badge */}
                 <div className="absolute bottom-6 left-6 right-6">
                   <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4 flex items-center gap-4">
-                    <img
+                    <Image
                       src="/assets/logo.png"
                       alt="Salom City Development"
+                      width={120}
+                      height={32}
                       className="h-8 w-auto flex-shrink-0"
                     />
                     <div className="text-white/50 text-xs leading-tight">

@@ -19,8 +19,8 @@ const authMiddleware = withAuth(
 );
 
 export default function middleware(req: NextRequest): NextResponse {
-  const isAdminPage = /^\/[a-z]{2}\/admin/.test(req.nextUrl.pathname);
-  const isLoginPage = /^\/[a-z]{2}\/admin\/login/.test(req.nextUrl.pathname);
+  const isAdminPage = /^\/(uz|ru|en)\/admin/.test(req.nextUrl.pathname);
+  const isLoginPage = /^\/(uz|ru|en)\/admin\/login/.test(req.nextUrl.pathname);
 
   if (isAdminPage && !isLoginPage) {
     return authMiddleware(req as NextRequestWithAuth, {} as never) as NextResponse;
