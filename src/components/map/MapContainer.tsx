@@ -85,7 +85,6 @@ export function MapContainer({
 
     // Dynamic import — Leaflet SSR-safe
     const L = await import('leaflet');
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore – CSS import resolved by Next.js webpack, no TS types needed
     await import('leaflet/dist/leaflet.css');
 

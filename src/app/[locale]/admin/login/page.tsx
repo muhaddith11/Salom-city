@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
+import { Link } from '@/lib/i18n/navigation';
 
 /**
  * Admin login sahifasi.
@@ -214,9 +215,9 @@ function LoginForm() {
 
         <div className="login-footer">
           <span>&copy; {new Date().getFullYear()} Salom City Development</span>
-          <a href="/" className="login-home-link">
+          <Link href="/" className="login-home-link">
             &larr; Saytga qaytish
-          </a>
+          </Link>
         </div>
       </main>
 

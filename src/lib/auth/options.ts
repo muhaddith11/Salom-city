@@ -141,18 +141,6 @@ export const authOptions: NextAuthOptions = {
     },
   },
 
-  // Events \u2014 audit log uchun kelajakda ishlatish mumkin
-  events: {
-    async signIn({ user }) {
-      // eslint-disable-next-line no-console
-      console.log(`[auth] signIn: ${user.email}`);
-    },
-    async signOut({ token }) {
-      // eslint-disable-next-line no-console
-      console.log(`[auth] signOut: ${token.email}`);
-    },
-  },
-
   secret: process.env.NEXTAUTH_SECRET,
 
   // Production'da debug o'chirilgan bo'ladi

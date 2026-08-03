@@ -263,5 +263,22 @@
     "more": "More",
     "less": "Less",
     "see_all": "View all"
+  },
+  "construction": {
+    "aria": "Building construction animation",
+    "eyebrow": "How we build",
+    "headline": "From foundation to facade —",
+    "headline_accent": "every stage",
+    "scroll_hint": "Scroll down",
+    "s1": "Excavation",
+    "s2": "Foundation",
+    "s3": "Blockwork",
+    "s4": "Roofing",
+    "s5": "Facade",
+    "image_alt": "Salom City building",
+    "st1": "Foundation",
+    "st2": "Structure",
+    "st3": "Finishing",
+    "st4": "Completed"
   }
 }

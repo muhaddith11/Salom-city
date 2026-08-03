@@ -122,7 +122,7 @@ export function Footer() {
             </h4>
             <div className="space-y-3 text-sm">
               <div>
-                <div className="text-white/30 text-xs uppercase tracking-wider mb-1">Sotuv bo'limi</div>
+                <div className="text-white/30 text-xs uppercase tracking-wider mb-1">Sotuv bo‘limi</div>
                 <div>Dushanba – Juma: 09:00 – 19:00</div>
                 <div>Shanba: 10:00 – 17:00</div>
               </div>

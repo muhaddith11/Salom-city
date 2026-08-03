@@ -183,16 +183,21 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>
-        {/* Service Worker */}
+        {/* Service Worker — faqat productionda. Dev'da mavjud SW'lar
+            eski kesh bermasligi uchun o'chiriladi. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              if ('serviceWorker' in navigator) {
-                window.addEventListener('load', () => {
-                  navigator.serviceWorker.register('/sw.js').catch(() => {});
-                });
-              }
-            `,
+            __html:
+              process.env.NODE_ENV === 'production'
+                ? `if ('serviceWorker' in navigator) {
+                     window.addEventListener('load', () => {
+                       navigator.serviceWorker.register('/sw.js').catch(() => {});
+                     });
+                   }`
+                : `if ('serviceWorker' in navigator) {
+                     navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+                   }
+                   if (window.caches) { caches.keys().then(ks => ks.forEach(k => caches.delete(k))); }`,
           }}
         />
       </body>

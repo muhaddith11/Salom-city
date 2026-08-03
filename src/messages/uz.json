@@ -263,5 +263,22 @@
     "more": "Ko‘proq",
     "less": "Kamroq",
     "see_all": "Hammasini ko‘rish"
+  },
+  "construction": {
+    "aria": "Bino qurilishi animatsiyasi",
+    "eyebrow": "Qanday quramiz",
+    "headline": "Poydevordan fasadgacha —",
+    "headline_accent": "har bir bosqich",
+    "scroll_hint": "Pastga suring",
+    "s1": "Yer ishlari",
+    "s2": "Poydevor",
+    "s3": "Gazoblok",
+    "s4": "Tom",
+    "s5": "Fasad",
+    "image_alt": "Salom City binosi",
+    "st1": "Poydevor",
+    "st2": "Karkas",
+    "st3": "Pardozlash",
+    "st4": "Tayyor"
   }
 }

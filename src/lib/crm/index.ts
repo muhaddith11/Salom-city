@@ -44,8 +44,6 @@ export class MockCrmProvider implements CrmProvider {
   async createLead(input: LeadInput): Promise<LeadResult> {
     const id = String(++this.counter);
     this.leads.push({ ...input, id, createdAt: new Date() });
-    // eslint-disable-next-line no-console
-    console.log('[MockCRM] Lead yaratildi:', id, input);
     return { id, provider: this.name, raw: { mocked: true } };
   }
 

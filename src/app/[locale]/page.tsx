@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/navigation/Navbar';
 import { Hero } from '@/components/sections/Hero';
+import { BuildingReveal } from '@/components/sections/BuildingReveal';
 import { About } from '@/components/sections/About';
 import { Projects } from '@/components/sections/Projects';
 import { MapSection } from '@/components/sections/MapSection';
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Navbar />
       <main id="top">
         <Hero />
+        <BuildingReveal />
         <About />
         <Projects />
         <MapSection />
